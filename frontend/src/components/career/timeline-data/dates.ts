@@ -21,7 +21,7 @@ function rangeFormatter(format: Intl.DateTimeFormat, presentLabel: string) {
     `${format.format(new Date(start))} – ${end ? format.format(new Date(end)) : presentLabel}`;
 }
 
-/** "May 2024 – Aug 2024", open-ended: "May 2024 – Present" */
+/** "May 2024 – Aug 2024", open-ended: "May 2024 – PRESENT" */
 export const formatRange = rangeFormatter(shortMonthYear, "PRESENT");
 
 /** "05/2024 – 08/2024", open-ended: "05/2024 – PRESENT" */
