@@ -44,9 +44,13 @@ export function Home() {
           </div>
 
           <div className="md:pl-6 flex flex-col pt-6 md:pt-0 pb-6 md:pb-0">
-            <div className="w-full max-w-[240px] mx-auto md:mx-0">
+            <div className="w-full">
               <VisualFeed avatar={profile.avatar} name={profile.name} />
-              {profile.resume && <ResumeAction />}
+              {profile.resume && (
+                <div className="mx-auto w-full max-w-[240px]">
+                  <ResumeAction />
+                </div>
+              )}
             </div>
 
             <ConnectLinks
