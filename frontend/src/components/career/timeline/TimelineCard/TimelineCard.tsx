@@ -35,10 +35,10 @@ export function TimelineCard({ item }: { item: TimelineItem }) {
 
 function CardHeading({ item }: { item: TimelineItem }) {
   return (
-    <div className="flex min-w-0 items-center gap-3">
+    <div className="flex min-w-0 items-start gap-3">
       <LogoMark src={item.logoUrl} name={item.subtitle} />
 
-      <div className="min-w-0 flex-1">
+      <div className="flex min-h-11 min-w-0 flex-1 flex-col justify-center">
         <h3
           title={item.title}
           className={`text-[1.4rem] leading-tight font-extrabold tracking-[-0.045em] text-white ${PEEK_TRUNCATE}`}
