@@ -14,6 +14,7 @@ type YearSectionProps = {
 export function YearSection({ group, index, onSelect }: YearSectionProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const edges = useScrollEdges(scrollerRef);
+  const drag = useRef({ x: 0, left: 0, down: false });
 
   const bringIntoFocus = (e: SyntheticEvent<HTMLElement>) => {
     if (e.currentTarget.hasAttribute("data-out")) onSelect(index);
@@ -35,9 +36,30 @@ export function YearSection({ group, index, onSelect }: YearSectionProps) {
 
       <div
         ref={scrollerRef}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse" || e.button !== 0) return;
+          drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, down: true };
+        }}
+        onPointerMove={(e) => {
+          const el = e.currentTarget;
+          const d = drag.current;
+          if (!d.down || e.buttons === 0) {
+            d.down = false;
+            return;
+          }
+          const dx = e.clientX - d.x;
+          if (!el.hasPointerCapture(e.pointerId)) {
+            if (Math.abs(dx) < 4) return; // still a click, leave the card alone
+            el.setPointerCapture(e.pointerId);
+          }
+          el.scrollLeft = d.left - dx;
+        }}
+        onPointerUp={() => {
+          drag.current.down = false;
+        }}
         data-start={edges.start ? "" : undefined}
         data-end={edges.end ? "" : undefined}
-        className="fade-x overflow-x-auto overflow-y-hidden hide-scrollbar snap-x snap-mandatory group-data-out/section:pointer-events-none"
+        className="fade-x cursor-grab select-none overflow-x-auto overflow-y-hidden hide-scrollbar snap-x snap-mandatory active:cursor-grabbing active:snap-none group-data-out/section:pointer-events-none"
       >
         <ul className="relative flex w-max min-w-full flex-row items-stretch gap-4 px-4 pt-1 pb-2">
           <li
