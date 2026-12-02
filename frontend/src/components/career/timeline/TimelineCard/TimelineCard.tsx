@@ -6,19 +6,19 @@ import { TypePill } from "./TypePill";
 
 /** `truncate` that lets go while the card is peeked open. */
 const PEEK_TRUNCATE =
-  "truncate group-hover:overflow-visible group-hover:text-clip group-hover:whitespace-normal group-focus-visible:overflow-visible group-focus-visible:text-clip group-focus-visible:whitespace-normal";
+  "truncate group-hover/card:overflow-visible group-hover/card:text-clip group-hover/card:whitespace-normal group-focus-visible/card:overflow-visible group-focus-visible/card:text-clip group-focus-visible/card:whitespace-normal";
 
 /** Collapsed by default; opens briskly, closes slowly so the retreat is calm. */
 const REVEAL_MOTION =
   "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-650 ease-in-out motion-reduce:transition-none " +
-  "group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:duration-380 group-hover:ease-out " +
-  "group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-focus-visible:duration-380 group-focus-visible:ease-out";
+  "group-hover/card:grid-rows-[1fr] group-hover/card:opacity-100 group-hover/card:duration-380 group-hover/card:ease-out " +
+  "group-focus-visible/card:grid-rows-[1fr] group-focus-visible/card:opacity-100 group-focus-visible/card:duration-380 group-focus-visible/card:ease-out";
 
 export function TimelineCard({ item }: { item: TimelineItem }) {
   return (
     <article
       tabIndex={0}
-      className="group relative flex w-90 shrink-0 flex-col overflow-hidden rounded-xl border border-aura bg-space-dark/90 outline-none backdrop-blur-md transition-shadow duration-300 hover:shadow-aura focus-visible:ring-2 focus-visible:ring-(--aura)/60"
+      className="group/card relative flex w-90 shrink-0 flex-col overflow-hidden rounded-xl border border-aura bg-space-dark/90 outline-none backdrop-blur-md transition-shadow duration-300 hover:shadow-aura focus-visible:ring-2 focus-visible:ring-(--aura)/60"
       style={{ "--aura": item.glowColor } as CSSProperties}
     >
       <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 rounded-l-xl bg-(--aura)" />

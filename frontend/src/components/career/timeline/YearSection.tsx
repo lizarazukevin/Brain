@@ -1,69 +1,45 @@
 import { useRef } from "react";
+import type { SyntheticEvent } from "react";
 import { TimelineCard } from "./TimelineCard";
 import { OrbNode } from "./OrbNode";
 import { useScrollEdges } from "./useScrollEdges";
 import type { YearGroup } from "../timeline-data/timeline";
 
-export type Position = "before" | "active" | "after";
-
-/** Sections above the viewport fade out upward; below, they wait one step down. */
-const POSITION_CLASS: Record<Position, string> = {
-  before: "-translate-y-6 opacity-0",
-  active: "translate-y-0 opacity-100",
-  after: "translate-y-6 opacity-0",
-};
-
 type YearSectionProps = {
   group: YearGroup;
   index: number;
-  position: Position;
-  marker: string | null;
-  isFirst: boolean;
-  isLast: boolean;
+  onSelect: (index: number) => void;
 };
 
-function BlackHole() {
-  return <span aria-hidden className="black-hole" />;
-}
-
-export function YearSection({ group, index, position, marker, isFirst, isLast }: YearSectionProps) {
-  const isActive = position === "active";
+export function YearSection({ group, index, onSelect }: YearSectionProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const edges = useScrollEdges(scrollerRef);
 
+  const bringIntoFocus = (e: SyntheticEvent<HTMLElement>) => {
+    if (e.currentTarget.hasAttribute("data-out")) onSelect(index);
+  };
+
   return (
     <section
-      data-index={index}
+      data-year-index={index}
       aria-label={String(group.year)}
-      className="grid h-full snap-start snap-always grid-cols-[3.25rem_3rem_1fr]"
+      onClick={bringIntoFocus}
+      onFocus={bringIntoFocus}
+      className="group/section data-out:cursor-pointer"
+      style={{
+        opacity: "calc(1 - var(--t, 0) * 0.7)",
+        filter: "blur(calc(var(--t, 0) * 3px))",
+      }}
     >
-      {/* First row of the year column matches the node rail height, so the columns align */}
-      <div className="flex flex-col items-end pr-2">
-        <span className="flex h-12 items-center text-lg font-bold text-gold/60">{group.year}</span>
-        {marker && <span className="text-[10px] tracking-widest text-llama">{marker}</span>}
-      </div>
+      <h2 className="sr-only">{group.year}</h2>
 
-      {/* Vertical trunk through the black hole; it starts/ends at the first/last hole */}
-      <div className="relative">
-        <span
-          aria-hidden
-          className="absolute left-1/2 w-px -translate-x-1/2 bg-llama/80"
-          style={{ top: isFirst ? "1.5rem" : 0, bottom: isLast ? "calc(100% - 1.5rem)" : 0 }}
-        />
-        <div className="relative flex h-12 items-center justify-center">
-          <BlackHole />
-        </div>
-      </div>
-
-      {/* One scroll container holds nodes and cards, so they scroll together */}
       <div
         ref={scrollerRef}
         data-start={edges.start ? "" : undefined}
         data-end={edges.end ? "" : undefined}
-        className="fade-x hide-scrollbar scroll-pl-12 snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
+        className="fade-x overflow-x-auto overflow-y-hidden hide-scrollbar snap-x snap-mandatory group-data-out/section:pointer-events-none"
       >
-        <ul className="relative flex h-full w-max min-w-full gap-5 px-5 pb-6">
-          {/* Dashed rail behind the orbs. An <li> because <ul> may only contain <li>. */}
+        <ul className="relative flex w-max min-w-full flex-row items-stretch gap-4 px-4 pt-1 pb-2">
           <li
             aria-hidden
             role="presentation"
@@ -71,12 +47,11 @@ export function YearSection({ group, index, position, marker, isFirst, isLast }:
           />
 
           {group.entries.map(({ item, continued }, i) => (
-            <li
-              key={item.id}
-              className={`relative flex snap-start flex-col transition-[opacity,transform] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none ${POSITION_CLASS[position]}`}
-              style={{ transitionDelay: isActive ? `${i * 80}ms` : "0ms" }}
-            >
-              <div className="flex h-12 shrink-0 items-center justify-center">
+            <li key={item.id} className="relative z-10 flex shrink-0 flex-col">
+              <div
+                className="flex h-10 shrink-0 items-center justify-center"
+                style={{ opacity: "calc(1 - var(--t, 0) * 3)" }}
+              >
                 <OrbNode color={item.glowColor} dim={continued} delay={i * 400} />
               </div>
               <TimelineCard item={item} />
