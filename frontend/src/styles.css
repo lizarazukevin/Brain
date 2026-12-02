@@ -155,6 +155,10 @@
   }
 }
 
+[data-dragging] {
+  scroll-snap-type: none;
+}
+
 /* Markdown theme for @tailwindcss/typography */
 .docs-prose {
   --tw-prose-body: var(--color-offwhite);

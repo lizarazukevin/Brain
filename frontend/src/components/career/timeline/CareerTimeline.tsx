@@ -6,19 +6,20 @@ import type { YearGroup } from "../timeline-data/timeline";
 
 export function CareerTimeline({ years }: { years: YearGroup[] }) {
   const layoutKey = years.map((g) => g.year).join(",");
-  const { shellRef, scrollRef, focus, scrollToIndex } = useTimelineScroll(layoutKey);
+  const { shellRef, scrollRef, focus, scrollToIndex, drag } = useTimelineScroll(layoutKey);
 
   return (
     <div ref={shellRef} className="flex min-h-0 flex-1">
       <YearRail years={years} focus={focus} onSelect={scrollToIndex} />
 
       <div className="relative w-12 shrink-0">
-        <TimelineSpine years={years} focus={focus} />
+        <TimelineSpine years={years} focus={focus} drag={drag} scrollToIndex={scrollToIndex} />
       </div>
 
+      {/* `data-dragging` is set by the playhead; native snap is off while it drags. */}
       <div
         ref={scrollRef}
-        className="relative min-w-0 flex-1 snap-y snap-proximity overflow-y-auto hide-scrollbar"
+        className="relative min-w-0 flex-1 snap-y snap-proximity scroll-pt-2 overflow-y-auto hide-scrollbar data-dragging:snap-none"
       >
         {years.length === 0 ? (
           <div className="flex h-full items-center justify-center text-sm text-gold/50">
