@@ -105,6 +105,11 @@ export function adaptProject(proj: Project): TimelineItem {
 }
 
 export function adaptEducation(edu: Education): TimelineItem {
+  const details = [
+    ...(edu.major ? [{ label: "Major", value: edu.major }] : []),
+    ...(edu.minor ? [{ label: "Minor", value: edu.minor }] : []),
+    ...(edu.gpa != null ? [{ label: "GPA", value: edu.gpa.toFixed(2) }] : []),
+  ];
   return {
     id: `edu-${edu.id}`,
     type: "education",
@@ -119,13 +124,6 @@ export function adaptEducation(edu: Education): TimelineItem {
     employmentType: "degree",
     glowColor: glowFor(edu.institution, "education"),
     logoUrl: edu.logo_url,
-    details:
-      edu.major && edu.minor
-        ? [
-            { label: "Major", value: edu.major },
-            { label: "Minor", value: edu.minor },
-            { label: "GPA", value: edu.gpa.toFixed(2) },
-          ]
-        : undefined,
+    details: details.length > 0 ? details : undefined,
   };
 }
