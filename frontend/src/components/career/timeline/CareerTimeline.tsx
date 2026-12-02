@@ -16,7 +16,10 @@ export function CareerTimeline({ years }: { years: YearGroup[] }) {
         <TimelineSpine years={years} focus={focus} />
       </div>
 
-      <div ref={scrollRef} className="relative min-w-0 flex-1 overflow-y-auto hide-scrollbar">
+      <div
+        ref={scrollRef}
+        className="relative min-w-0 flex-1 snap-y snap-proximity overflow-y-auto hide-scrollbar"
+      >
         {years.length === 0 ? (
           <div className="flex h-full items-center justify-center text-sm text-gold/50">
             No records found for this filter.
