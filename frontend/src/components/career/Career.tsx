@@ -33,7 +33,7 @@ export function Career() {
   }, [items, filter, newestFirst]);
 
   const controls = (
-    <div className="flex gap-2">
+    <div className="flex gap-2 short:flex-col">
       <FlowToggle newestFirst={newestFirst} onToggle={() => setNewestFirst((v) => !v)} />
       <TimelineFilters active={filter} counts={filter_counts} onChange={setFilter} />
     </div>
@@ -42,7 +42,7 @@ export function Career() {
   return (
     <Terminal fill>
       <div className="flex min-h-0 flex-1 flex-col font-mono">
-        <div className="mb-4 shrink-0 border-b border-space-border/60 pb-4">
+        <div className="mb-4 shrink-0 border-b border-space-border/60 pb-4 short:hidden">
           <CareerHeader stats={stats} />
         </div>
 

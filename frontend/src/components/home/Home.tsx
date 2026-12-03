@@ -47,7 +47,7 @@ export function Home() {
             <div className="w-full">
               <VisualFeed avatar={profile.avatar} name={profile.name} />
               {profile.resume && (
-                <div className="mx-auto w-full max-w-[240px]">
+                <div className="mx-auto w-full max-w-60">
                   <ResumeAction />
                 </div>
               )}

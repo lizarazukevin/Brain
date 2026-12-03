@@ -46,13 +46,13 @@ export function YearSection({ group, index, onSelect }: YearSectionProps) {
           <li
             aria-hidden
             role="presentation"
-            className="pointer-events-none absolute inset-x-0 top-6 border-t border-dashed border-space-border/60"
+            className="pointer-events-none absolute inset-x-0 top-6 border-t border-dashed border-space-border/60 short:hidden"
           />
 
           {group.entries.map(({ item, continued }, i) => (
             <li key={item.id} className="relative z-10 flex shrink-0 flex-col">
               <div
-                className="flex h-10 shrink-0 items-center justify-center"
+                className="flex h-10 shrink-0 items-center justify-center short:hidden"
                 style={{ opacity: "calc(1 - var(--t, 0) * 3)" }}
               >
                 <OrbNode color={item.glowColor} dim={continued} delay={i * 400} />

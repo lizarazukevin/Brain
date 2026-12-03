@@ -12,7 +12,7 @@ type YearRailProps = {
 export const tickPercent = (index: number, count: number) =>
   count > 1 ? (index / (count - 1)) * 100 : 50;
 
-const SHOW_ALL_UNDER = 8;
+const SHOW_ALL_UNDER = 2; // increase to show all years
 const LABEL_EVERY = 0; // increase to include intermediary tick
 
 /** Newest, oldest, the focused year with its vertical neighbors, and every 5th. */

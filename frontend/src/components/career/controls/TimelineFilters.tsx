@@ -35,7 +35,7 @@ export function TimelineFilters({ active, counts, onChange }: TimelineFiltersPro
         aria-expanded={open}
         aria-label={`Filter: ${active}`}
         onClick={() => setOpen((v) => !v)}
-        className="relative flex size-8 items-center justify-center rounded-sm border border-space-border/50 text-gold/70 transition-colors hover:border-llama hover:text-llama sm:size-auto sm:gap-2 sm:px-3 sm:py-1.5"
+        className="relative flex size-8 items-center justify-center rounded-sm border border-space-border/50 text-gold/70 transition-colors hover:border-llama hover:text-llama sm:size-auto sm:gap-2 sm:px-3 sm:py-1.5 short:size-8 short:gap-0 short:p-0"
       >
         <svg
           aria-hidden
@@ -50,14 +50,14 @@ export function TimelineFilters({ active, counts, onChange }: TimelineFiltersPro
         {active !== "all" && (
           <span
             aria-hidden
-            className="absolute -top-1 -right-1 size-2 rounded-full bg-llama sm:hidden"
+            className="absolute -top-1 -right-1 size-2 rounded-full bg-llama sm:hidden short:block"
           />
         )}
-        <span className="hidden text-gold/50 sm:inline">filter</span>
-        <span className="hidden text-llama sm:inline">{active}</span>
+        <span className="hidden text-gold/50 sm:inline short:hidden">filter</span>
+        <span className="hidden text-llama sm:inline short:hidden">{active}</span>
         <span
           aria-hidden
-          className={`hidden transition-transform sm:inline ${open ? "rotate-180" : ""}`}
+          className={`hidden transition-transform sm:inline ${open ? "rotate-180" : ""} short:hidden`}
         >
           ▾
         </span>
@@ -66,7 +66,7 @@ export function TimelineFilters({ active, counts, onChange }: TimelineFiltersPro
       {open && (
         <ul
           role="listbox"
-          className="absolute right-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md border border-space-border bg-space-dark/95 py-1 backdrop-blur-md"
+          className="absolute right-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md border border-space-border bg-space-dark/95 py-1 backdrop-blur-md short:top-0 short:right-full short:mr-1 short:mt-0"
         >
           {FILTERS.map((value) => (
             <li key={value} role="option" aria-selected={active === value}>

@@ -12,7 +12,7 @@ type YearHeaderProps = {
   canNext?: boolean;
 };
 
-const ARROW =
+export const ARROW =
   "flex size-7 items-center justify-center rounded-sm border border-space-border/50 text-gold/70 transition-colors hover:border-llama hover:text-llama disabled:pointer-events-none disabled:opacity-30";
 
 /** Focused year (big, bold) on the left, sort + filter on the right. */
