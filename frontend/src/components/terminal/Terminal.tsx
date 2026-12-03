@@ -12,7 +12,7 @@ export function Terminal({ children, className = "", fill = false }: TerminalPro
   return (
     <div className="h-dvh overflow-hidden flex items-center justify-center p-0 lg:p-4">
       <div className="relative z-10 w-full lg:w-[90vw] lg:max-w-5xl">
-        <div aria-hidden className="terminal-glow hidden lg:block" />
+        <div aria-hidden className="terminal-glow lg:block" />
         <div
           className={`
             relative flex flex-col h-dvh short:flex-row
