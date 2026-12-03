@@ -277,3 +277,5 @@
 @utility shadow-aura {
   box-shadow: 0 0 24px -6px color-mix(in srgb, var(--aura) 40%, transparent);
 }
+
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));

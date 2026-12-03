@@ -3,7 +3,7 @@ import logo from "../../../assets/pixelated_logo.png";
 
 export function TerminalHeader() {
   return (
-    <div className="flex items-center justify-between px-4 py-3 bg-space-light/50 border-b border-space-border select-none">
+    <div className="flex items-center justify-between px-4 py-3 bg-space-light/50 border-b border-space-border select-none short:hidden">
       <div className="flex gap-2">
         <div className="w-3 h-3 rounded-full bg-space-border" />
         <div className="w-3 h-3 rounded-full bg-space-border" />
