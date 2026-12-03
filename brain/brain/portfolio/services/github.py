@@ -41,7 +41,7 @@ def _fetch_json(url: str) -> dict:
         raise GithubStatsError from exc
 
 
-def get_github_username(profile) -> str | None:
+def get_github_username(profile) -> str | bytes | None:
     """Extract the GitHub username from a profile's github_url, if any."""
     github_url = profile.github_url.strip()
     if not github_url:

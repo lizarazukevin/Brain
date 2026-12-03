@@ -24,7 +24,7 @@ class MediumStatsError(Exception):
         super().__init__(message)
 
 
-def get_medium_username(profile) -> str | None:
+def get_medium_username(profile) -> str | bytes | None:
     """Extract the Medium username from a profile's medium_url, if any."""
     medium_url = profile.medium_url.strip()
     if not medium_url:
