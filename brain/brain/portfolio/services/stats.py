@@ -17,11 +17,19 @@ from brain.portfolio.services.medium import get_medium_username
 
 logger = logging.getLogger(__name__)
 
-GITHUB_CACHE_KEY = "portfolio:stats:github"
-MEDIUM_CACHE_KEY = "portfolio:stats:medium"
-# Retry sooner after a provider failure so a flaky upstream doesn't leave the
-# footer empty for a full TTL.
-FAILURE_CACHE_TTL_SECONDS = 5 * 60
+# Bump when payload dataclass shape changes so stale cache entries are ignored.
+_CACHE_VERSION = "v1"
+
+# Present key treated as None, does not re-enqueue
+_EMPTY = "__portfolio_stats_empty__"
+
+FAILURE_CACHE_TTL_SECONDS = 12 * 60 * 60  # 12h: caps retries on flaky upstream
+NO_CONFIG_CACHE_TTL_SECONDS = 60 * 60  # 1h: pick up config edits quickly
+REFRESH_ENQUEUED_TTL_SECONDS = 60  # 60s: dedupe queue spam on cold cache
+REFRESH_LOCK_TTL_SECONDS = 120  # 2m: mutex for the actual fetch
+
+_REFRESH_ENQUEUED_KEY = f"portfolio:stats:{_CACHE_VERSION}:refresh:enqueued"
+_REFRESH_LOCK_KEY = f"portfolio:stats:{_CACHE_VERSION}:refresh:lock"
 
 
 @dataclass(frozen=True)
@@ -45,57 +53,99 @@ def _cache_ttl() -> int:
     return settings.PORTFOLIO_STATS_CACHE_TTL
 
 
-def _get_github_stats(profile: Profile) -> GithubStatsPayload | None:
-    cached = cache.get(GITHUB_CACHE_KEY)
-    if cached is not None:
-        return cached
+def _github_key(profile: Profile) -> str:
+    return f"portfolio:stats:{_CACHE_VERSION}:github:{profile.pk}"
 
+
+def _medium_key(profile: Profile) -> str:
+    return f"portfolio:stats:{_CACHE_VERSION}:medium:{profile.pk}"
+
+
+def _refresh_github(profile: Profile) -> None:
+    key = _github_key(profile)
     username = get_github_username(profile)
     if username is None:
-        return None
+        cache.set(key, _EMPTY, timeout=NO_CONFIG_CACHE_TTL_SECONDS)
+        return
 
     try:
         stats: GithubStats = fetch_github_stats(username)
     except GithubStatsError:
         logger.exception("Could not fetch GitHub stats for %s", username)
-        return None
+        cache.set(key, _EMPTY, timeout=FAILURE_CACHE_TTL_SECONDS)
+        return
 
-    payload = GithubStatsPayload(repos=stats.repos, prs=stats.prs)
-    cache.set(GITHUB_CACHE_KEY, payload, timeout=_cache_ttl())
-    return payload
+    cache.set(
+        key,
+        GithubStatsPayload(repos=stats.repos, prs=stats.prs),
+        timeout=_cache_ttl(),
+    )
 
 
-def _get_medium_stats(profile: Profile) -> MediumStatsPayload | None:
-    cached = cache.get(MEDIUM_CACHE_KEY)
-    if cached is not None:
-        return cached
+def _refresh_medium(profile: Profile) -> None:
+    key = _medium_key(profile)
 
-    username = get_medium_username(profile)
-    if username is None:
-        return None
+    if get_medium_username(profile) is None:
+        cache.set(key, _EMPTY, timeout=NO_CONFIG_CACHE_TTL_SECONDS)
+        return
 
+    # MEDIUM_USER_ID is hard coded to avoid API calls
     articles = fetch_medium_articles()
-    payload = MediumStatsPayload(articles=articles)
-    # Failures are cached short-lived too, so a flaky provider can't exhaust
-    # the RapidAPI free quota by being re-fetched on every page load.
-    timeout = _cache_ttl() if articles is not None else FAILURE_CACHE_TTL_SECONDS
-    cache.set(MEDIUM_CACHE_KEY, payload, timeout=timeout)
-    return payload
+    if articles is None:
+        cache.set(key, _EMPTY, timeout=FAILURE_CACHE_TTL_SECONDS)
+        return
+
+    cache.set(key, MediumStatsPayload(articles=articles), timeout=_cache_ttl())
+
+
+def _enqueue_refresh() -> None:
+    """Best-effort enqueue, deduped to once per 60s across all callers."""
+    if not cache.add(_REFRESH_ENQUEUED_KEY, "1", timeout=REFRESH_ENQUEUED_TTL_SECONDS):
+        return
+    try:
+        refresh_portfolio_stats.delay()
+    except Exception:
+        logger.exception("Could not enqueue portfolio stats refresh")
+        cache.delete(_REFRESH_ENQUEUED_KEY)
 
 
 def get_stats() -> PortfolioStats:
-    """Aggregate cached GitHub/Medium stats for the current profile."""
+    """Cache-only read. Never blocks on the network.
+
+    On a cold cache, enqueues a background refresh and returns None
+    placeholders; the footer renders '--' until the task completes.
+    """
     profile = Profile.objects.first()
     if profile is None:
         return PortfolioStats()
 
+    github_raw = cache.get(_github_key(profile))
+    medium_raw = cache.get(_medium_key(profile))
+
+    if github_raw is None or medium_raw is None:
+        _enqueue_refresh()
+
     return PortfolioStats(
-        github=_get_github_stats(profile),
-        medium=_get_medium_stats(profile),
+        github=None if github_raw in (None, _EMPTY) else github_raw,
+        medium=None if medium_raw in (None, _EMPTY) else medium_raw,
     )
 
 
-@shared_task()
+@shared_task(name="brain.portfolio.refresh_portfolio_stats")
 def refresh_portfolio_stats() -> None:
-    """Warm the portfolio stats cache (call from a webhook or beat schedule)."""
-    get_stats()
+    """Fetch upstream stats and populate the cache.
+
+    Called by beat, by the request path on cache miss, and (optionally) by a
+    Profile post_save signal. Guarded by a mutex so overlapping triggers
+    don't stampede upstream.
+    """
+    if not cache.add(_REFRESH_LOCK_KEY, "1", timeout=REFRESH_LOCK_TTL_SECONDS):
+        return
+    try:
+        profile = Profile.objects.first()
+        if profile is None:
+            return
+        _refresh_github(profile)
+        _refresh_medium(profile)
+    finally:
+        cache.delete(_REFRESH_LOCK_KEY)
