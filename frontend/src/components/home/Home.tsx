@@ -38,7 +38,7 @@ export function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 flex-1">
-          <div className="md:col-span-2 flex flex-col md:pr-6 md:border-r border-space-border/60 pb-6 md:pb-0">
+          <div className="md:col-span-2 flex flex-col md:pr-6 md:border-r border-space-border/60 pb-6 md:pb-6">
             <ProfileBio content={profile.bio} />
             <FeaturedProjects />
           </div>
