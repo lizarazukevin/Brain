@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = "==3.14.*"
 
 [[package]]
@@ -238,6 +238,7 @@ dependencies = [
     { name = "flower" },
     { name = "gunicorn" },
     { name = "hiredis" },
+    { name = "packaging" },
     { name = "pillow" },
     { name = "psycopg", extra = ["c"] },
     { name = "python-slugify" },
@@ -293,6 +294,7 @@ requires-dist = [
     { name = "flower", specifier = "==2.2.0" },
     { name = "gunicorn", specifier = "==27.0.1" },
     { name = "hiredis", specifier = "==3.5.0" },
+    { name = "packaging", specifier = ">=26.2" },
     { name = "pillow", specifier = "==13.0.0" },
     { name = "psycopg", extras = ["c"], specifier = "==3.3.9" },
     { name = "python-slugify", specifier = "==9.2.0" },
