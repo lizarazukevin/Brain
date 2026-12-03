@@ -10,7 +10,7 @@ import { SITE_NAME, SITE_DESCRIPTION } from "#/site";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   component: RootLayout,
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(statsQueryOptions()),
+  loader: ({ context: { queryClient } }) => queryClient.query(statsQueryOptions()),
   head: () => ({
     meta: [{ title: SITE_NAME }, { name: "description", content: SITE_DESCRIPTION }],
   }),

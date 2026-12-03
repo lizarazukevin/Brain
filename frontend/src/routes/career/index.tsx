@@ -10,9 +10,9 @@ export const Route = createFileRoute("/career/")({
   component: CareerPage,
   loader: ({ context: { queryClient } }) => {
     return Promise.all([
-      queryClient.ensureQueryData(workExperiencesQueryOptions()),
-      queryClient.ensureQueryData(projectsQueryOptions()),
-      queryClient.ensureQueryData(educationQueryOptions()),
+      queryClient.query(workExperiencesQueryOptions()),
+      queryClient.query(projectsQueryOptions()),
+      queryClient.query(educationQueryOptions()),
     ]);
   },
 });

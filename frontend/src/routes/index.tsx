@@ -4,7 +4,7 @@ import { profileQueryOptions } from "#/hooks/usePortfolio";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
-  loader: ({ context: { queryClient } }) => queryClient.ensureQueryData(profileQueryOptions()),
+  loader: ({ context: { queryClient } }) => queryClient.query(profileQueryOptions()),
 });
 
 function HomePage() {
