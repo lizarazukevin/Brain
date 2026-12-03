@@ -41,7 +41,9 @@ export function TimelineSpine({
     <div className={vertical ? "relative h-full" : "relative h-8 w-full"}>
       <div
         ref={trackRef}
-        className={vertical ? "absolute inset-y-2.5 w-full" : "absolute inset-x-3 h-full"}
+        className={
+          vertical ? "absolute inset-y-2.5 w-full short:inset-y-5" : "absolute inset-x-3 h-full"
+        }
       >
         <span
           aria-hidden

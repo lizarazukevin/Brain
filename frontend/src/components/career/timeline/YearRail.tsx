@@ -38,7 +38,7 @@ export function YearRail({ years, focus, onSelect }: YearRailProps) {
 
   return (
     <nav aria-label="Jump to year" className="relative w-9 shrink-0 border-space-border/30 lg:w-14">
-      <ul className="absolute inset-y-2.5 w-full">
+      <ul className="absolute inset-y-2.5 w-full short:inset-y-10">
         {years.map((group, i) => {
           if (!visible.has(i)) return null;
           const active = i === focus;
