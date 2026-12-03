@@ -125,7 +125,7 @@
       0 0 6px 1px rgb(255 150 90 / 0.5);
   }
 
-  /* Scroll-edge fade: widths stay 0 until content is hidden on that side */
+  /* Horizontal scroll fade, for DesktopTimeline */
   .fade-x {
     --fade-start: 0px;
     --fade-end: 0px;
@@ -153,6 +153,26 @@
   .fade-x[data-end] {
     --fade-end: 3rem;
   }
+}
+
+/* Vertical scroll fade; --fade-top/--fade-bottom are written by PhoneTimeline. */
+.fade-y {
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent 100%
+  );
 }
 
 [data-dragging] {

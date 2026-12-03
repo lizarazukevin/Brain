@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import type { YearGroup } from "../timeline-data/timeline";
+import { makeMarkerFor } from "./yearMarker";
 
 type YearRailProps = {
   years: YearGroup[];
@@ -12,7 +13,7 @@ export const tickPercent = (index: number, count: number) =>
   count > 1 ? (index / (count - 1)) * 100 : 50;
 
 const SHOW_ALL_UNDER = 8;
-const LABEL_EVERY = 5;
+const LABEL_EVERY = 0; // increase to include intermediary tick
 
 /** Newest, oldest, the focused year with its vertical neighbors, and every 5th. */
 function visibleIndexes(years: YearGroup[], current: number): Set<number> {
@@ -23,26 +24,17 @@ function visibleIndexes(years: YearGroup[], current: number): Set<number> {
 
   years.forEach((g, i) => {
     if (g.year % LABEL_EVERY !== 0) return;
-    if (i > 1 && i < n - 2) keep.add(i); // label every 5th year, away from the anchors
+    if (i > 1 && i < n - 2) keep.add(i);
   });
 
   keep.add(current);
-  if (current - 1 >= 0) keep.add(current - 1);
-  if (current + 1 < n) keep.add(current + 1);
 
   return keep;
 }
 
 export function YearRail({ years, focus, onSelect }: YearRailProps) {
   const visible = useMemo(() => visibleIndexes(years, focus), [years, focus]);
-  const yearNumbers = years.map((g) => g.year);
-  const newest = Math.max(...yearNumbers);
-  const oldest = Math.min(...yearNumbers);
-
-  const markerFor = (year: number) => {
-    if (year === newest) return year === new Date().getFullYear() ? "NOW" : "LATEST";
-    return year === oldest ? "ORIGIN" : null;
-  };
+  const markerFor = makeMarkerFor(years);
 
   return (
     <nav aria-label="Jump to year" className="relative w-9 shrink-0 border-space-border/30 lg:w-14">
@@ -64,7 +56,7 @@ export function YearRail({ years, focus, onSelect }: YearRailProps) {
                 className={`relative cursor-pointer font-bold leading-none hover:text-offwhite focus-visible:outline-none focus-visible:text-offwhite ${
                   active
                     ? "text-xl text-gold [text-shadow:0_0_10px_rgba(173,139,92,0.9)]"
-                    : "text-sm text-gold [text-shadow:0_0_6px_rgba(173,139,92,0.55)]"
+                    : "text-sm text-gold/50 [text-shadow:0_0_6px_rgba(173,139,92,0.55)]"
                 }`}
               >
                 {group.year}

@@ -9,7 +9,7 @@ export function FlowToggle({ newestFirst, onToggle }: FlowToggleProps) {
           ? "Showing newest first. Switch to oldest first"
           : "Showing oldest first. Switch to newest first"
       }
-      className="flex items-center gap-2 rounded-sm border border-space-border/50 px-3 py-1.5 text-xs text-gold/70 transition-colors hover:border-llama hover:text-llama"
+      className="flex size-8 items-center justify-center rounded-sm border border-space-border/50 text-xs text-gold/70 transition-colors hover:border-llama hover:text-llama sm:size-auto sm:gap-2 sm:px-3 sm:py-1.5"
     >
       <span
         aria-hidden
@@ -17,7 +17,7 @@ export function FlowToggle({ newestFirst, onToggle }: FlowToggleProps) {
       >
         ↓
       </span>
-      {newestFirst ? "now → origin" : "origin → now"}
+      <span className="hidden sm:inline">{newestFirst ? "now → origin" : "origin → now"}</span>
     </button>
   );
 }

@@ -32,6 +32,13 @@ export function Career() {
     return newestFirst ? groups : groups.reverse();
   }, [items, filter, newestFirst]);
 
+  const controls = (
+    <div className="flex gap-2">
+      <FlowToggle newestFirst={newestFirst} onToggle={() => setNewestFirst((v) => !v)} />
+      <TimelineFilters active={filter} counts={filter_counts} onChange={setFilter} />
+    </div>
+  );
+
   return (
     <Terminal fill>
       <div className="flex min-h-0 flex-1 flex-col font-mono">
@@ -39,12 +46,7 @@ export function Career() {
           <CareerHeader stats={stats} />
         </div>
 
-        <div className="mb-3 flex shrink-0 items-center justify-end gap-2">
-          <FlowToggle newestFirst={newestFirst} onToggle={() => setNewestFirst((v) => !v)} />
-          <TimelineFilters active={filter} counts={filter_counts} onChange={setFilter} />
-        </div>
-
-        <CareerTimeline key={`${filter}-${newestFirst}`} years={years} />
+        <CareerTimeline key={`${filter}-${newestFirst}`} years={years} controls={controls} />
       </div>
     </Terminal>
   );

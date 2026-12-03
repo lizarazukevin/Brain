@@ -33,12 +33,32 @@ export function TimelineFilters({ active, counts, onChange }: TimelineFiltersPro
       <button
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={`Filter: ${active}`}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-sm border border-space-border/50 px-3 py-1.5 text-gold/70 transition-colors hover:border-llama hover:text-llama"
+        className="relative flex size-8 items-center justify-center rounded-sm border border-space-border/50 text-gold/70 transition-colors hover:border-llama hover:text-llama sm:size-auto sm:gap-2 sm:px-3 sm:py-1.5"
       >
-        <span className="text-gold/50">filter</span>
-        <span className="text-llama">{active}</span>
-        <span aria-hidden className={`transition-transform ${open ? "rotate-180" : ""}`}>
+        <svg
+          aria-hidden
+          viewBox="0 0 16 16"
+          className="size-3.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        >
+          <path d="M2 3h12L9.5 8.5V13l-3-1.5V8.5z" />
+        </svg>
+        {active !== "all" && (
+          <span
+            aria-hidden
+            className="absolute -top-1 -right-1 size-2 rounded-full bg-llama sm:hidden"
+          />
+        )}
+        <span className="hidden text-gold/50 sm:inline">filter</span>
+        <span className="hidden text-llama sm:inline">{active}</span>
+        <span
+          aria-hidden
+          className={`hidden transition-transform sm:inline ${open ? "rotate-180" : ""}`}
+        >
           ▾
         </span>
       </button>
