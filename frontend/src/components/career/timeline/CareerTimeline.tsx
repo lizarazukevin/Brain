@@ -5,7 +5,10 @@ import { LandscapeTimeline } from "./landscape/LandscapeTimeline";
 import { PhoneTimeline } from "./phone/PhoneTimeline";
 import type { YearGroup } from "../timeline-data/timeline";
 
-type CareerTimelineProps = { years: YearGroup[]; controls: ReactNode };
+type CareerTimelineProps = {
+  years: YearGroup[];
+  controls: ReactNode;
+};
 
 export function CareerTimeline({ years, controls }: CareerTimelineProps) {
   const short = useMediaQuery("(max-height: 500px) and (orientation: landscape)");

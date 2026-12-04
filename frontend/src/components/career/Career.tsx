@@ -42,7 +42,7 @@ export function Career() {
   return (
     <Terminal fill>
       <div className="flex min-h-0 flex-1 flex-col font-mono">
-        <div className="mb-4 shrink-0 border-b border-space-border/60 pb-4 short:hidden">
+        <div className="mb-4 shrink-0 border-b border-space-border/60 pb-4 short:mb-2 short:pb-2">
           <CareerHeader stats={stats} />
         </div>
 
