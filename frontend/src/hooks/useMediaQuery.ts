@@ -4,7 +4,7 @@ import { useCallback, useSyncExternalStore } from "react";
  * Subscribes to a CSS media query and returns whether it currently matches.
  * SSR-safe: the initial snapshot defaults to `false`.
  */
-export function useMediaQuery(query: string): boolean {
+export function useMediaQuery(query: string, serverDefault = false): boolean {
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
       const mql = window.matchMedia(query);
@@ -17,6 +17,6 @@ export function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     subscribe,
     () => window.matchMedia(query).matches,
-    () => false,
+    () => serverDefault,
   );
 }
