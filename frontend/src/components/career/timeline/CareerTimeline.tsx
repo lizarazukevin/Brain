@@ -12,7 +12,7 @@ type CareerTimelineProps = {
 
 export function CareerTimeline({ years, controls }: CareerTimelineProps) {
   const short = useMediaQuery("(max-height: 500px) and (orientation: landscape)");
-  const desktop = useMediaQuery("(min-width: 768px)");
+  const desktop = useMediaQuery("(min-width: 768px)", true);
 
   if (short) return <LandscapeTimeline years={years} controls={controls} />;
   return desktop ? (

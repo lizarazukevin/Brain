@@ -19,7 +19,13 @@ export function TerminalHeader() {
         aria-label="Return to Home"
         className="w-8 h-8 opacity-80 hover:opacity-100 transition-opacity"
       >
-        <img src={logo} alt="KLIZ logo" className="w-full h-full object-contain" />
+        <img
+          src={logo}
+          alt="KLIZ logo"
+          width={32}
+          height={32}
+          className="w-full h-full object-contain"
+        />
       </Link>
     </div>
   );

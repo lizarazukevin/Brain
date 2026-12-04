@@ -1,4 +1,4 @@
-import { HeadContent, Outlet, createRootRouteWithContext } from "@tanstack/react-router";
+import { HeadContent, Outlet, createRootRouteWithContext, Scripts } from "@tanstack/react-router";
 
 import type { QueryClient } from "@tanstack/react-query";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
@@ -8,18 +8,46 @@ import { SpaceScene } from "#/components/scene";
 import { statsQueryOptions } from "#/hooks/usePortfolio";
 import { SITE_NAME, SITE_DESCRIPTION } from "#/site";
 
+import appCss from "../styles.css?url";
+import type { ReactNode } from "react";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  component: RootLayout,
-  loader: ({ context: { queryClient } }) => queryClient.query(statsQueryOptions()),
   head: () => ({
-    meta: [{ title: SITE_NAME }, { name: "description", content: SITE_DESCRIPTION }],
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { name: "theme-color", content: "#2d3230" },
+      { title: SITE_NAME },
+      { name: "description", content: SITE_DESCRIPTION },
+    ],
+    links: [
+      { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "stylesheet", href: appCss },
+    ],
   }),
+  loader: ({ context: { queryClient } }) => queryClient.query(statsQueryOptions()),
+  shellComponent: RootDocument,
+  component: RootLayout,
 });
+
+function RootDocument({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
 
 function RootLayout() {
   return (
     <>
-      <HeadContent />
       <SpaceScene />
       <Outlet />
       <TanStackDevtools
