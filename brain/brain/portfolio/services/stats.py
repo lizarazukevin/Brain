@@ -23,8 +23,13 @@ _CACHE_VERSION = "v1"
 # Present key treated as None, does not re-enqueue
 _EMPTY = "__portfolio_stats_empty__"
 
-FAILURE_CACHE_TTL_SECONDS = 12 * 60 * 60  # 12h: caps retries on flaky upstream
-NO_CONFIG_CACHE_TTL_SECONDS = 60 * 60  # 1h: pick up config edits quickly
+# TODO: Keep FAILURE_CACHE_TTL_SECONDS and NO_CONFIG_CACHE_TTL_SECONDS
+# aligned with the Celery Beat / Flower refresh interval.
+# Previously 12h due to Medium API quota constraints; now 5 days to
+# stay within the remaining quota until the next monthly reset.
+FAILURE_CACHE_TTL_SECONDS = 5 * 24 * 60 * 60  # 5d
+NO_CONFIG_CACHE_TTL_SECONDS = 5 * 24 * 60 * 60  # 5d
+
 REFRESH_ENQUEUED_TTL_SECONDS = 60  # 60s: dedupe queue spam on cold cache
 REFRESH_LOCK_TTL_SECONDS = 120  # 2m: mutex for the actual fetch
 
