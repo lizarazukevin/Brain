@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type Axis = "x" | "y";
 
-/** Gap kept before a snapped section: matches `scroll-pt-2` vertically, flush sideways. */
-const PAD = { y: 8, x: 0 } as const;
-/** Scroll distance from a row's snap position over which it fades fully out (desktop). */
-const FADE_PX = 240;
+/** Phone strip panels stay start-aligned, flush sideways. */
+const PAD_X = 0;
+/** Rows (not pixels) over which a row fades fully out as the list scrolls away from it (desktop). */
+const FADE_ROWS = 1.5;
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const smoothstep = (x: number) => x * x * (3 - 2 * x);
@@ -20,12 +20,19 @@ const maxOf = (root: HTMLElement, axis: Axis) =>
   );
 const scrollOf = (root: HTMLElement, axis: Axis) =>
   axis === "y" ? root.scrollTop : root.scrollLeft;
-const offsetOf = (el: HTMLElement, axis: Axis) => (axis === "y" ? el.offsetTop : el.offsetLeft);
 
-/** Snap position of each year along the axis, one read per section. */
+/**
+ * Snap position of each year along the axis, one read per section.
+ * Desktop (y) centers the row in the viewport; the clamp keeps the first and
+ * last rows flush at the ends instead of needing dead padding.
+ */
 const topsOf = (root: HTMLElement, axis: Axis, list = sectionsOf(root)) => {
   const max = maxOf(root, axis);
-  return list.map((el) => clamp(offsetOf(el, axis) - PAD[axis], 0, max));
+  return list.map((el) =>
+    axis === "y"
+      ? clamp(el.offsetTop + el.offsetHeight / 2 - root.clientHeight / 2, 0, max)
+      : clamp(el.offsetLeft - PAD_X, 0, max),
+  );
 };
 
 /** Scroll position -> fractional year position in [0, n - 1]. */
@@ -126,43 +133,23 @@ export function useTimelineScroll(layoutKey: string, axis: Axis = "y") {
     const measure = () => {
       raf = 0;
       const list = sectionsOf(root);
-      const last = list[list.length - 1];
-      if (!last) return;
-
-      if (axis === "y") {
-        // Tail padding lets the final year reach the snap position. Write it
-        // first (only when it changes) so the reads below see the final layout.
-        const tail = `${Math.max(0, root.clientHeight - last.offsetHeight - PAD.y * 2)}px`;
-        if (root.style.getPropertyValue("--tail") !== tail) {
-          root.style.setProperty("--tail", tail);
-        }
-      }
+      if (list.length === 0) return;
 
       // Read everything, then write.
       const tops = topsOf(root, axis, list);
-      const pos = scrollOf(root, axis);
-
-      let nearest = 0;
-      let nearestDist = Infinity;
-      const ts = tops.map((t, i) => {
-        const dist = Math.abs(t - pos);
-        if (dist < nearestDist) {
-          nearestDist = dist;
-          nearest = i;
-        }
-        return smoothstep(clamp(dist / FADE_PX, 0, 1));
-      });
+      const p = positionAt(tops, scrollOf(root, axis)); // fractional row, 0..n-1
+      const nearest = Math.round(p);
 
       if (axis === "y") {
         list.forEach((el, i) => {
-          el.style.setProperty("--t", ts[i].toFixed(3));
-          el.toggleAttribute("data-out", ts[i] >= 0.5);
+          const t = smoothstep(clamp(Math.abs(i - p) / FADE_ROWS, 0, 1));
+          el.style.setProperty("--t", t.toFixed(3));
+          el.toggleAttribute("data-out", i !== nearest);
         });
       }
 
       if (!draggingRef.current && list.length > 1) {
-        const fraction = positionAt(tops, pos) / (list.length - 1);
-        shellRef.current?.style.setProperty("--progress", String(fraction));
+        shellRef.current?.style.setProperty("--progress", String(p / (list.length - 1)));
       }
 
       setFocus(nearest);

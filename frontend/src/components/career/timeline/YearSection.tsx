@@ -27,7 +27,7 @@ export function YearSection({ group, index, onSelect }: YearSectionProps) {
       aria-label={String(group.year)}
       onClick={bringIntoFocus}
       onFocus={bringIntoFocus}
-      className="group/section snap-start scroll-mt-2 transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none data-out:cursor-pointer"
+      className="group/section snap-center transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none data-out:cursor-pointer"
       style={{
         opacity: "calc(1 - var(--t, 0) * 0.7)",
         filter: "blur(calc(var(--t, 0) * 3px))",
