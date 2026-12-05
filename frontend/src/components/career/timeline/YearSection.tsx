@@ -27,7 +27,7 @@ export function YearSection({ group, index, onSelect }: YearSectionProps) {
       aria-label={String(group.year)}
       onClick={bringIntoFocus}
       onFocus={bringIntoFocus}
-      className="group/section snap-center transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none data-out:cursor-pointer"
+      className="group/section snap-center scroll-mb-10 short:scroll-mb-0 transition-[opacity,filter] duration-150 ease-out motion-reduce:transition-none data-out:cursor-pointer"
       style={{
         opacity: "calc(1 - var(--t, 0) * 0.7)",
         filter: "blur(calc(var(--t, 0) * 3px))",
@@ -52,6 +52,7 @@ export function YearSection({ group, index, onSelect }: YearSectionProps) {
           {group.entries.map(({ item, continued }, i) => (
             <li key={item.id} className="relative z-10 flex shrink-0 flex-col">
               <div
+                data-orb-row
                 className="flex h-10 shrink-0 items-center justify-center short:hidden"
                 style={{ opacity: "calc(1 - var(--t, 0) * 3)" }}
               >
