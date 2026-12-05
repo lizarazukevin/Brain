@@ -90,8 +90,8 @@ export function adaptProject(proj: Project): TimelineItem {
   return {
     id: `proj-${proj.id}`,
     type: "project",
-    title: "Founder",
-    subtitle: proj.name,
+    title: proj.name,
+    subtitle: "",
     startDate: proj.start_date,
     endDate: proj.end_date,
     location: "Remote",
