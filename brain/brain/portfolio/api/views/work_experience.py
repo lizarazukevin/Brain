@@ -9,9 +9,7 @@ def experiences():
     return WorkExperience.objects.prefetch_related("skills", "links", "media", "files")
 
 
-router.get("/work-experience/", response=list[WorkExperienceSchema], auth=None)
-
-
+@router.get("/work-experience/", response=list[WorkExperienceSchema], auth=None)
 def list_work_experience(request):
     return experiences().visible()
 

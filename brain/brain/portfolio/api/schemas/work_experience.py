@@ -2,10 +2,10 @@ from datetime import date
 
 from ninja import Schema
 
-from brain.portfolio.api.schemas import AttachmentsSchema
-from brain.portfolio.api.schemas import PublishableSchema
-from brain.portfolio.api.schemas import SkillSchema
-from brain.portfolio.models import Status
+from brain.portfolio.api.schemas.shared import AttachmentsSchema
+from brain.portfolio.api.schemas.shared import PublishableSchema
+from brain.portfolio.api.schemas.shared import SkillSchema
+from brain.portfolio.models.shared import Status
 from brain.portfolio.models.work_experience import EmploymentType
 
 

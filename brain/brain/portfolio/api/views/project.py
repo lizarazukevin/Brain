@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404
 
-from brain.portfolio.api import router
+from brain.portfolio.api.router import router
 from brain.portfolio.api.schemas import ProjectSchema
 from brain.portfolio.models import Project
 

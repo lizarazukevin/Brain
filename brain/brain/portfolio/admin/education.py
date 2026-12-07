@@ -22,7 +22,6 @@ class EducationAdmin(admin.ModelAdmin):
     list_filter = ["status", "degree_level"]
     search_fields = ["institution", "degree_title", "major"]
     ordering = ["-start_date", "order"]
-    prepopulated_fields = {"slug": ("institution", "degree_title")}
     inlines = [build_skill_inline(Education), *ATTACHMENT_INLINES]
     fieldsets = (
         (

@@ -1,8 +1,8 @@
 from datetime import date
 
-from brain.portfolio.api.schemas import AttachmentsSchema
-from brain.portfolio.api.schemas import PublishableSchema
-from brain.portfolio.api.schemas import SkillSchema
+from brain.portfolio.api.schemas.shared import AttachmentsSchema
+from brain.portfolio.api.schemas.shared import PublishableSchema
+from brain.portfolio.api.schemas.shared import SkillSchema
 
 
 class ProjectSchema(PublishableSchema, AttachmentsSchema):

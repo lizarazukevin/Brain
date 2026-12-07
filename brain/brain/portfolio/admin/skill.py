@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from brain.portfolio.models import Skill
+from brain.portfolio.models.shared import Skill
 
 
 @admin.register(Skill)

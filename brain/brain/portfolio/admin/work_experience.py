@@ -22,7 +22,6 @@ class WorkExperienceAdmin(admin.ModelAdmin):
     list_filter = ["company", "employment_type", "status"]
     search_fields = ["role", "company", "objective"]
     ordering = ["-start_date", "order"]
-    prepopulated_fields = {"slug": ("company", "role")}
     inlines = [build_skill_inline(WorkExperience), *ATTACHMENT_INLINES]
     fieldsets = (
         (
