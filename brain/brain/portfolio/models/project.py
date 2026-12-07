@@ -1,10 +1,12 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from brain.portfolio.models.skill import Skill
+from brain.portfolio.models.shared.attachments.mixins import HasAttachments
+from brain.portfolio.models.shared.publishable import Publishable
+from brain.portfolio.models.shared.skill import Skill
 
 
-class Project(models.Model):
+class Project(Publishable, HasAttachments, models.Model):
     """
     A personal or side project.
     Primarily around experimentation and exploration.

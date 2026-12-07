@@ -5,14 +5,15 @@ from brain.portfolio.api.schemas import ProjectSchema
 from brain.portfolio.models import Project
 
 
-@router.get("/project/", response=list[ProjectSchema], auth=None)
-def list_project(request):
-    return Project.objects.prefetch_related("skills").all()
+def projects():
+    return Project.objects.prefetch_related("skills", "links", "media", "files")
 
 
-@router.get("/project/{project_id}/", response=ProjectSchema, auth=None)
-def get_project(request, project_id: int):
-    return get_object_or_404(
-        Project.objects.prefetch_related("skills"),
-        pk=project_id,
-    )
+@router.get("/projects/", response=list[ProjectSchema], auth=None)
+def list_projects(request):
+    return projects().visible()
+
+
+@router.get("/projects/{slug}/", response=ProjectSchema, auth=None)
+def get_project(request, slug: str):
+    return get_object_or_404(projects().visible(), slug=slug)

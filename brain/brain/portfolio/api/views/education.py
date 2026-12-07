@@ -5,18 +5,15 @@ from brain.portfolio.api.schemas import EducationSchema
 from brain.portfolio.models import Education
 
 
+def educations():
+    return Education.objects.prefetch_related("skills", "links", "media", "files")
+
+
 @router.get("/education/", response=list[EducationSchema], auth=None)
 def list_education(request):
-    return Education.objects.all()
+    return educations().visible()
 
 
-@router.get(
-    "/education/{education_id}/",
-    response=EducationSchema,
-    auth=None,
-)
-def get_education(request, education_id: int):
-    return get_object_or_404(
-        Education.objects,
-        pk=education_id,
-    )
+@router.get("/education/{slug}/", response=EducationSchema, auth=None)
+def get_education(request, slug: str):
+    return get_object_or_404(educations().visible(), slug=slug)

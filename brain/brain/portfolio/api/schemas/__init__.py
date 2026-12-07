@@ -1,9 +1,29 @@
-from .education import EducationSchema as EducationSchema
-from .profile import ProfileSchema as ProfileSchema
-from .profile import ProfileUpdateSchema as ProfileUpdateSchema
-from .project import ProjectSchema as ProjectSchema
-from .skill import SkillSchema as SkillSchema
-from .stats import StatsSchema as StatsSchema
-from .work_experience import WorkExperienceCreateSchema as WorkExperienceCreateSchema
-from .work_experience import WorkExperienceSchema as WorkExperienceSchema
-from .work_experience import WorkExperienceUpdateSchema as WorkExperienceUpdateSchema
+from .education import EducationSchema
+from .profile import ProfileSchema
+from .project import ProjectSchema
+from .shared import AttachmentsSchema
+from .shared import FileSchema
+from .shared import LinkSchema
+from .shared import MediaSchema
+from .shared import PublishableSchema
+from .shared import SkillSchema
+from .stats import StatsSchema
+from .work_experience import WorkExperienceCreateSchema
+from .work_experience import WorkExperienceSchema
+from .work_experience import WorkExperienceUpdateSchema
+
+__all__ = [
+    "AttachmentsSchema",
+    "EducationSchema",
+    "FileSchema",
+    "LinkSchema",
+    "MediaSchema",
+    "ProfileSchema",
+    "ProjectSchema",
+    "PublishableSchema",
+    "SkillSchema",
+    "StatsSchema",
+    "WorkExperienceCreateSchema",
+    "WorkExperienceSchema",
+    "WorkExperienceUpdateSchema",
+]

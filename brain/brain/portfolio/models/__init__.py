@@ -1,5 +1,13 @@
-from .education import Education as Education
-from .profile import Profile as Profile
-from .project import Project as Project
-from .skill import Skill as Skill
-from .work_experience import WorkExperience as WorkExperience
+from . import shared
+from .education import Education
+from .profile import Profile
+from .project import Project
+from .work_experience import WorkExperience
+
+__all__ = [
+    "Education",
+    "Profile",
+    "Project",
+    "WorkExperience",
+    "shared",
+]

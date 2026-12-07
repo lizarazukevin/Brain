@@ -28,13 +28,3 @@ class ProfileSchema(Schema):
             request = context["request"]
             return request.build_absolute_uri(obj.resume.url)
         return None
-
-
-class ProfileUpdateSchema(Schema):
-    name: str | None = None
-    tagline: str | None = None
-    bio: str | None = None
-    linkedin_url: str | None = None
-    github_url: str | None = None
-    medium_url: str | None = None
-    email: str | None = None
