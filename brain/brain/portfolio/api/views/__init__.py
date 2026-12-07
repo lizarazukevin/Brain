@@ -1,3 +1,13 @@
-from brain.portfolio.api.views import profile as profile
-from brain.portfolio.api.views import stats as stats
-from brain.portfolio.api.views import work_experience as work_experience
+from . import education
+from . import profile
+from . import project
+from . import stats
+from . import work_experience
+
+__all__ = [
+    "education",
+    "profile",
+    "project",
+    "stats",
+    "work_experience",
+]

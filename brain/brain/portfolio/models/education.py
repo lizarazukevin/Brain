@@ -1,27 +1,31 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from brain.portfolio.models.shared.attachments import HasAttachments
+from brain.portfolio.models.shared.publishable import Publishable
+from brain.portfolio.models.shared.skill import Skill
 
-class Education(models.Model):
+
+class DegreeLevels(models.TextChoices):
+    HIGH_SCHOOL = "high_school", _("High School")
+    ASSOCIATE = "associate", _("Associate Degree")
+    BACHELOR = "bachelor", _("Bachelor's Degree")
+    MASTER = "master", _("Master's Degree")
+    DOCTORATE = "doctorate", _("Doctorate Degree")
+    PROFESSIONAL = "professional", _("Professional Degree")
+
+
+class Education(Publishable, HasAttachments, models.Model):
     """
     Academic degree and institution history on the career timeline.
     """
-
-    DEGREE_LEVEL_CHOICES = [
-        ("high_school", _("High School")),
-        ("associate", _("Associate Degree")),
-        ("bachelor", _("Bachelor's Degree")),
-        ("master", _("Master's Degree")),
-        ("doctorate", _("Doctorate")),
-        ("professional", _("Professional Degree")),
-    ]
 
     institution = models.CharField(_("institution"), max_length=200)
     location = models.CharField(_("location"), max_length=200, blank=True, default="")
     degree_level = models.CharField(
         _("degree level"),
         max_length=20,
-        choices=DEGREE_LEVEL_CHOICES,
+        choices=DegreeLevels,
     )
     degree_title = models.CharField(
         _("degree title"),
@@ -34,6 +38,12 @@ class Education(models.Model):
     start_date = models.DateField(_("start date"))
     end_date = models.DateField(_("end date"), blank=True, null=True)
     gpa = models.FloatField(_("gpa"), blank=True, null=True)
+    skills = models.ManyToManyField(
+        Skill,
+        related_name="educations",
+        blank=True,
+        verbose_name=_("skills"),
+    )
     order = models.PositiveIntegerField(_("display order"), default=0)
     description = models.TextField(_("description"), blank=True, default="")
     logo_url = models.URLField(_("logo url"), blank=True, default="")

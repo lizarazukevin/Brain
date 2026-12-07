@@ -1,34 +1,37 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 
+from brain.portfolio.admin.shared import ATTACHMENT_INLINES
+from brain.portfolio.admin.shared import build_skill_inline
 from brain.portfolio.models import Project
-
-
-class ProjectSkillInline(admin.TabularInline):
-    """
-    Inline for managing skills directly on the Project admin page.
-    """
-
-    model = Project.skills.through
-    extra = 1
-    verbose_name = _("skill")
-    verbose_name_plural = _("skills")
 
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ["name", "start_date", "end_date", "order"]
+    list_display = ["name", "status", "start_date", "end_date", "order"]
+    list_editable = ["order"]
+    list_filter = ["status"]
     search_fields = ["name", "objective"]
-    list_filter = ["start_date", "end_date"]
     ordering = ["-start_date", "order"]
-    inlines = [ProjectSkillInline]
+    prepopulated_fields = {"slug": ("name",)}
+    inlines = [build_skill_inline(Project), *ATTACHMENT_INLINES]
     fieldsets = (
-        (None, {"fields": ["name"]}),
+        (
+            None,
+            {
+                "fields": ("name", "slug"),
+            },
+        ),
         (
             _("Dates"),
             {
-                "fields": ("start_date", "end_date"),
+                "fields": ("start_date", "end_date", "status"),
             },
         ),
-        (_("Details"), {"fields": ("objective", "description", "logo_url", "order")}),
+        (
+            _("Details"),
+            {
+                "fields": ("objective", "description", "logo_url", "order"),
+            },
+        ),
     )

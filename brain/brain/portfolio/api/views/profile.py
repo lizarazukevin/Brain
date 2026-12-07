@@ -3,7 +3,6 @@ from ninja.errors import HttpError
 
 from brain.portfolio.api.router import router
 from brain.portfolio.api.schemas import ProfileSchema
-from brain.portfolio.api.schemas import ProfileUpdateSchema
 from brain.portfolio.models import Profile
 
 
@@ -32,12 +31,3 @@ def download_resume(request):
         as_attachment=False,
         filename=profile.resume.name.split("/")[-1],
     )
-
-
-@router.patch("/profile/", response=ProfileSchema)
-def update_profile(request, data: ProfileUpdateSchema):
-    profile = _get_profile()
-    for attr, value in data.dict(exclude_unset=True).items():
-        setattr(profile, attr, value)
-    profile.save()
-    return profile

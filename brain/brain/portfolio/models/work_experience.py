@@ -1,22 +1,26 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from brain.portfolio.models.skill import Skill
+from brain.portfolio.models.shared.attachments import HasAttachments
+from brain.portfolio.models.shared.publishable import Publishable
+from brain.portfolio.models.shared.skill import Skill
 
 
-class WorkExperience(models.Model):
+class EmploymentType(models.TextChoices):
+    FULL_TIME = "full_time", _("Full-Time")
+    PART_TIME = "part_time", _("Part-Time")
+    INTERNSHIP = "internship", _("Internship")
+    DESIGN_TEAM = "design_team", _("Design Team")
+    RESEARCH = "research", _("Research")
+    EXECUTIVE = "executive", _("Executive")
+    TEACHING = "teaching", _("Teaching")
+    VOLUNTEER = "volunteer", _("Volunteer")
+
+
+class WorkExperience(Publishable, HasAttachments, models.Model):
     """
     A job or role on the career timeline.
     """
-
-    EMPLOYMENT_TYPES = [
-        ("full_time", _("Full-Time")),
-        ("part_time", _("Part-Time")),
-        ("internship", _("Internship")),
-        ("design_team", _("Design Team")),
-        ("research", _("Research")),
-        ("executive", _("Executive")),
-    ]
 
     company = models.CharField(_("company"), max_length=200)
     location = models.CharField(_("location"), max_length=200, blank=True, default="")
@@ -24,7 +28,12 @@ class WorkExperience(models.Model):
     start_date = models.DateField(_("start date"))
     end_date = models.DateField(_("end date"), blank=True, null=True)
     objective = models.CharField(_("objective"), max_length=200, blank=True, default="")
-    description = models.TextField(_("description"), blank=True, default="")
+    description = models.TextField(
+        _("description"),
+        blank=True,
+        default="",
+        help_text=_("Markdown: overview, then ## highlights, then ### sections."),
+    )
     skills = models.ManyToManyField(
         Skill,
         related_name="experiences",
@@ -35,7 +44,7 @@ class WorkExperience(models.Model):
     employment_type = models.CharField(
         _("employment type"),
         max_length=20,
-        choices=EMPLOYMENT_TYPES,
+        choices=EmploymentType,
         blank=True,
     )
     logo_url = models.URLField(_("logo url"), blank=True, default="")
