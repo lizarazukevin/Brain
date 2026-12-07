@@ -1,11 +1,9 @@
 import { apiClient } from "./client";
-import {
-  educationListSchema,
-  profileSchema,
-  projectListSchema,
-  statsSchema,
-  workExperienceListSchema,
-} from "./schema";
+import { profileSchema } from "#/api/schemas/profile.ts";
+import { statsSchema } from "#/api/schemas/stats.ts";
+import { workExperienceListSchema } from "#/api/schemas/work-experience.ts";
+import { projectListSchema } from "#/api/schemas/project.ts";
+import { educationListSchema } from "#/api/schemas/education.ts";
 
 /** Fetches the singleton portfolio profile. */
 export function getProfile(signal?: AbortSignal) {
@@ -24,7 +22,7 @@ export function getWorkExperiences(signal?: AbortSignal) {
 
 /** Fetches all projects. */
 export function getProjects(signal?: AbortSignal) {
-  return apiClient("/portfolio/project/", { schema: projectListSchema, signal });
+  return apiClient("/portfolio/projects/", { schema: projectListSchema, signal });
 }
 
 /** Fetches all education degrees. */
