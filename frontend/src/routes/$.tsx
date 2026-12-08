@@ -1,9 +1,11 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { TerminalError } from "#/components/error/TerminalError";
 
-// Catch-all: any URL that doesn't match a known route gets redirected home.
+// Catch-all: any URL that doesn't match gets an intentional error page.
 export const Route = createFileRoute("/$")({
-  beforeLoad: () => {
-    throw redirect({ to: "/" });
-  },
-  component: () => null,
+  component: NotFound,
 });
+
+function NotFound() {
+  return <TerminalError status={404} />;
+}

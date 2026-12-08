@@ -2,6 +2,7 @@ import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { QueryClient } from "@tanstack/react-query";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
+import { RouteError } from "#/components/error/TerminalError.tsx";
 
 export function getRouter() {
   const queryClient = new QueryClient();
@@ -14,6 +15,7 @@ export function getRouter() {
     defaultPendingMinMs: 300,
     defaultStructuralSharing: true,
     scrollRestoration: true,
+    defaultErrorComponent: RouteError,
   });
   setupRouterSsrQueryIntegration({ router, queryClient });
   return router;
