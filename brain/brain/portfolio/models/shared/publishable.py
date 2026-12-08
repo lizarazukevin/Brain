@@ -34,13 +34,11 @@ class Publishable(models.Model):
     so pending items can never leak.
     """
 
-    # TODO: Remove the null/blank once slugs are filled in
     slug = models.SlugField(
         _("slug"),
         max_length=120,
         unique=True,
-        null=True,
-        blank=True,
+        default="change-me",
     )
     status = models.CharField(
         _("status"),
