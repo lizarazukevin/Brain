@@ -16,7 +16,7 @@ export function timelineStats(items: readonly TimelineItem[]): Stat[] {
     { label: "Roles", value: count("experience") },
     { label: "Projects", value: count("project") },
     { label: "Degrees", value: count("education") },
-    { label: "Tech", value: new Set(items.flatMap((i) => i.skills.map((s) => s.id))).size },
+    { label: "Skills", value: new Set(items.flatMap((i) => i.skills.map((s) => s.id))).size },
   ];
 }
 
