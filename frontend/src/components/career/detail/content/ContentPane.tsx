@@ -28,9 +28,11 @@ export function ContentPane({ item }: { item: TimelineItem }) {
           </Session>
         )}
 
-        <Session inset title="DESCRIPTION">
-          <Markdown className="prose-sm">{item.description}</Markdown>
-        </Session>
+        {item.description && (
+          <Session inset title="DESCRIPTION">
+            <Markdown className="prose-sm">{item.description}</Markdown>
+          </Session>
+        )}
 
         {item.media.length > 0 && (
           <Session inset title="GALLERY">

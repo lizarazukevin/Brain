@@ -40,7 +40,7 @@ export function adaptProject(proj: Project): TimelineItem {
     subtitle: "",
     startDate: proj.start_date,
     endDate: proj.end_date,
-    location: "Remote",
+    location: "",
     summary: proj.objective,
     description: proj.description,
     skills: proj.skills,
