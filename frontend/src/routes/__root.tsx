@@ -1,15 +1,17 @@
-import { HeadContent, Outlet, createRootRouteWithContext, Scripts } from "@tanstack/react-router";
-
-import type { QueryClient } from "@tanstack/react-query";
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import { useMatches } from "@tanstack/react-router";
+import { HeadContent, Outlet, createRootRouteWithContext, Scripts } from "@tanstack/react-router";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { Fragment, type ReactNode } from "react";
 
-import { SpaceScene } from "#/components/scene";
+import { RootError } from "#/components/error";
 import { statsQueryOptions } from "#/hooks/usePortfolio";
+import { Terminal, SpaceScene } from "#/layout";
 import { SITE_NAME, SITE_DESCRIPTION } from "#/site";
 
+import type { QueryClient } from "@tanstack/react-query";
+
 import appCss from "../styles.css?url";
-import type { ReactNode } from "react";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -28,7 +30,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
     ],
   }),
-  loader: ({ context: { queryClient } }) => queryClient.query(statsQueryOptions()),
+  loader: ({ context: { queryClient } }) =>
+    queryClient.query(statsQueryOptions()).catch(() => undefined),
+  errorComponent: RootError,
   shellComponent: RootDocument,
   component: RootLayout,
 });
@@ -48,10 +52,19 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
+  // Fill by default, errors included
+  const fill = useMatches({
+    select: (matches) =>
+      matches.some((m) => m.status === "error" || m.status === "notFound") ||
+      !matches.some((m) => m.staticData.fill === false),
+  });
+
   return (
-    <>
+    <Fragment>
       <SpaceScene />
-      <Outlet />
+      <Terminal fill={fill}>
+        <Outlet />
+      </Terminal>
       <TanStackDevtools
         config={{
           position: "bottom-right",
@@ -63,6 +76,6 @@ function RootLayout() {
           },
         ]}
       />
-    </>
+    </Fragment>
   );
 }

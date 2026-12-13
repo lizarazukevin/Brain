@@ -1,0 +1,1 @@
+export { CareerDetail } from "./CareerDetail";
