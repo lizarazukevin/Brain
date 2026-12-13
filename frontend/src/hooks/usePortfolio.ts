@@ -1,4 +1,5 @@
-import { useQuery, queryOptions } from "@tanstack/react-query";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+
 import {
   getEducation,
   getProfile,
@@ -24,22 +25,13 @@ export const projectsQueryOptions = () => resourceQueryOptions("projects", getPr
 export const educationQueryOptions = () => resourceQueryOptions("education", getEducation);
 export const statsQueryOptions = () => resourceQueryOptions("stats", getStats);
 
-export function useProfile() {
-  return useQuery(profileQueryOptions());
-}
-
-export function useStats() {
-  return useQuery(statsQueryOptions());
-}
-
-export function useWorkExperiences() {
-  return useQuery(workExperiencesQueryOptions());
-}
-
-export function useProjects() {
-  return useQuery(projectsQueryOptions());
-}
-
-export function useEducation() {
-  return useQuery(educationQueryOptions());
-}
+/**
+ * These resources are preloaded by route loaders, components read them with `useSuspenseQuery`.
+ * Data is always defined, failed loads throw to the router's error component instead of handled in component.
+ * Failed background fetches keep cached data and does not throw.
+ */
+export const useProfile = () => useSuspenseQuery(profileQueryOptions());
+export const useWorkExperiences = () => useSuspenseQuery(workExperiencesQueryOptions());
+export const useProjects = () => useSuspenseQuery(projectsQueryOptions());
+export const useEducation = () => useSuspenseQuery(educationQueryOptions());
+export const useStats = () => useSuspenseQuery(statsQueryOptions());

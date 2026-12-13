@@ -1,3 +1,14 @@
 {
-  "ignorePatterns": ["node_modules", "dist", "**/*.html", "src/routeTree.gen.ts"]
+  "ignorePatterns": ["node_modules", "dist", "**/*.html", "src/routeTree.gen.ts"],
+  "sortImports": {
+    "internalPattern": ["#/"],
+    "groups": [
+      ["value-builtin", "value-external"],
+      ["value-internal", "value-subpath"],
+      ["value-parent", "value-sibling", "value-index"],
+      "type-import",
+      "style",
+      "unknown"
+    ]
+  }
 }

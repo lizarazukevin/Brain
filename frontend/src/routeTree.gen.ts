@@ -10,53 +10,52 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SplatRouteImport } from './routes/$'
-import { Route as CareerIndexRouteImport } from './routes/career/index'
+import { Route as CareerRouteRouteImport } from './routes/career/route'
+import { Route as CareerSlugRouteImport } from './routes/career/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SplatRoute = SplatRouteImport.update({
-  id: '/$',
-  path: '/$',
+const CareerRouteRoute = CareerRouteRouteImport.update({
+  id: '/career',
+  path: '/career',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CareerIndexRoute = CareerIndexRouteImport.update({
-  id: '/career/',
-  path: '/career/',
-  getParentRoute: () => rootRouteImport,
+const CareerSlugRoute = CareerSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => CareerRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$': typeof SplatRoute
-  '/career/': typeof CareerIndexRoute
+  '/career': typeof CareerRouteRouteWithChildren
+  '/career/$slug': typeof CareerSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$': typeof SplatRoute
-  '/career': typeof CareerIndexRoute
+  '/career': typeof CareerRouteRouteWithChildren
+  '/career/$slug': typeof CareerSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$': typeof SplatRoute
-  '/career/': typeof CareerIndexRoute
+  '/career': typeof CareerRouteRouteWithChildren
+  '/career/$slug': typeof CareerSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$' | '/career/'
+  fullPaths: '/' | '/career' | '/career/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$' | '/career'
-  id: '__root__' | '/' | '/$' | '/career/'
+  to: '/' | '/career' | '/career/$slug'
+  id: '__root__' | '/' | '/career' | '/career/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SplatRoute: typeof SplatRoute
-  CareerIndexRoute: typeof CareerIndexRoute
+  CareerRouteRoute: typeof CareerRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -68,27 +67,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$': {
-      id: '/$'
-      path: '/$'
-      fullPath: '/$'
-      preLoaderRoute: typeof SplatRouteImport
+    '/career': {
+      id: '/career'
+      path: '/career'
+      fullPath: '/career'
+      preLoaderRoute: typeof CareerRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/career/': {
-      id: '/career/'
-      path: '/career'
-      fullPath: '/career/'
-      preLoaderRoute: typeof CareerIndexRouteImport
-      parentRoute: typeof rootRouteImport
+    '/career/$slug': {
+      id: '/career/$slug'
+      path: '/$slug'
+      fullPath: '/career/$slug'
+      preLoaderRoute: typeof CareerSlugRouteImport
+      parentRoute: typeof CareerRouteRoute
     }
   }
 }
 
+interface CareerRouteRouteChildren {
+  CareerSlugRoute: typeof CareerSlugRoute
+}
+
+const CareerRouteRouteChildren: CareerRouteRouteChildren = {
+  CareerSlugRoute: CareerSlugRoute,
+}
+
+const CareerRouteRouteWithChildren = CareerRouteRoute._addFileChildren(
+  CareerRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SplatRoute: SplatRoute,
-  CareerIndexRoute: CareerIndexRoute,
+  CareerRouteRoute: CareerRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
