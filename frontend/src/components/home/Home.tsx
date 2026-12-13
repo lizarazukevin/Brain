@@ -1,5 +1,3 @@
-import { Fragment } from "react";
-
 import { useProfile } from "#/hooks";
 import { Session, SessionStack } from "#/layout";
 
@@ -10,7 +8,6 @@ export function Home() {
   const { data: profile } = useProfile();
 
   return (
-    <Fragment>
       <div className="flex flex-col h-full font-mono">
         <div className="mb-6 border-b border-space-border/60 pb-4 short:mb-2 short:pb-2">
           <Session title="SYSTEM.BOOT" flush>
@@ -47,6 +44,5 @@ export function Home() {
           </div>
         </div>
       </div>
-    </Fragment>
   );
 }
