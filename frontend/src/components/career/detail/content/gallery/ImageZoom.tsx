@@ -20,7 +20,7 @@ export function ImageZoom({ media, onClose }: { media: Media; onClose: () => voi
       <img
         src={media.image}
         alt={media.caption}
-        className="min-h-0 w-full flex-1 rounded-lg object-contain"
+        className="min-h-0 max-w-full rounded-lg object-contain"
       />
       {media.caption && <span className="max-w-prose text-sm text-gold/80">{media.caption}</span>}
     </button>
