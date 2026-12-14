@@ -1,4 +1,4 @@
-import { ArrowDown, type LucideIcon, Code, FileText, Newspaper, Play, Globe } from "lucide-react";
+import { type LucideIcon, Code, FileText, Newspaper, Play, Globe, Download } from "lucide-react";
 
 import type { Link, TimelineItem } from "../../data/types";
 
@@ -38,7 +38,7 @@ export function AssetList({ links, files }: AssetListProps) {
           <a href={f.file} {...NEW_TAB}>
             &gt;{" "}
             <span className="inline-flex items-center">
-              [<ArrowDown className="size-3.5" />]
+              [<Download className="size-3.5" />]
             </span>{" "}
             {f.title}
           </a>
