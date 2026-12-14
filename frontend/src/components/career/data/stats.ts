@@ -27,9 +27,8 @@ export function detailStats(item: TimelineItem): Stat[] {
   const gpa = item.details?.find((d) => d.label === "GPA")?.value;
 
   const stats: Stat[] = [
-    months >= 12
-      ? { label: "Yrs", value: (months / 12).toFixed(1).replace(/\.0$/, "") }
-      : { label: "Mos", value: months },
+    { label: "Yrs", value: Math.floor(months / 12) },
+    { label: "Mos", value: months % 12 },
     { label: "Skills", value: item.skills.length },
     { label: "Assets", value: item.links.length + item.files.length },
     { label: "Images", value: item.media.length },
