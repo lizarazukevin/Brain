@@ -34,6 +34,7 @@ class Publishable(models.Model):
     so pending items can never leak.
     """
 
+    url = models.URLField(_("url"), blank=True, default="")
     slug = models.SlugField(
         _("slug"),
         max_length=120,

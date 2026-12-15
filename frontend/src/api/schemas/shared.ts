@@ -31,6 +31,7 @@ export const attachmentsSchema = z.object({
 });
 
 export const publishableSchema = z.object({
+  url: z.string(),
   slug: z.string(),
   status: z.enum(["draft", "pending", "active", "completed", "inactive"]),
 });

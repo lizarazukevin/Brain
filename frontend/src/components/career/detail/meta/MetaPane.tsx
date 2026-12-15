@@ -45,12 +45,19 @@ function metadataRows(item: TimelineItem): DetailRow[] {
 /** Left column: metadata, then assets. */
 export function MetaPane({ item }: { item: TimelineItem }) {
   const hasAssets = item.links.length > 0 || item.files.length > 0;
+  const logo = <CompanyLogo item={item} size="lg" />;
 
   return (
     <aside className="flex flex-col border-b border-space-border/60 md:min-h-0 md:overflow-y-auto md:border-r md:border-b-0">
       <SessionStack dividerPercent={85}>
         <Session inset title="METADATA">
-          <CompanyLogo item={item} size="lg" />
+          {item.url ? (
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="block w-fit">
+              {logo}
+            </a>
+          ) : (
+            logo
+          )}
           <DetailList rows={metadataRows(item)} className="items-start gap-y-2" />
         </Session>
 

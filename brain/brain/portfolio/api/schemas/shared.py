@@ -49,5 +49,6 @@ class AttachmentsSchema(Schema):
 
 
 class PublishableSchema(Schema):
+    url: str
     slug: str
     status: Status

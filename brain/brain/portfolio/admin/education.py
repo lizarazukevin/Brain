@@ -27,7 +27,7 @@ class EducationAdmin(admin.ModelAdmin):
         (
             None,
             {
-                "fields": ("institution", "location", "slug"),
+                "fields": ("institution", "location", "url", "slug"),
             },
         ),
         (

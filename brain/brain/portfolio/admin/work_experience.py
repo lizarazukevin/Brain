@@ -27,7 +27,14 @@ class WorkExperienceAdmin(admin.ModelAdmin):
         (
             None,
             {
-                "fields": ("company", "location", "role", "employment_type", "slug"),
+                "fields": (
+                    "company",
+                    "url",
+                    "location",
+                    "role",
+                    "employment_type",
+                    "slug",
+                ),
             },
         ),
         (

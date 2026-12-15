@@ -19,7 +19,7 @@ class ProjectAdmin(admin.ModelAdmin):
         (
             None,
             {
-                "fields": ("name", "slug"),
+                "fields": ("name", "url", "slug"),
             },
         ),
         (

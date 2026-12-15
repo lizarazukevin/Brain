@@ -5,6 +5,7 @@ import type { WorkExperience, Project, Education, Attachments, Publishable } fro
 import type { TimelineItem } from "./types";
 
 const sharedFields = (x: Publishable & Attachments): Publishable & Attachments => ({
+  url: x.url,
   slug: x.slug,
   status: x.status,
   links: x.links,
