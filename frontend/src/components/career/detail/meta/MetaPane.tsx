@@ -52,7 +52,7 @@ export function MetaPane({ item }: { item: TimelineItem }) {
       <SessionStack dividerPercent={85}>
         <Session inset title="METADATA">
           {item.url ? (
-            <a href={item.url} target="_blank" rel="noopener noreferrer" className="block w-fit">
+            <a href={item.url} target="_blank" rel="noopener noreferrer" className="mx-auto block w-fit">
               {logo}
             </a>
           ) : (
