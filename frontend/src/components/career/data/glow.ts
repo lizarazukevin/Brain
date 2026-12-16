@@ -7,7 +7,7 @@ export const GLOW_BY_TYPE: Record<TimelineType, string> = {
   education: "#f5f5f0",
 };
 
-const GLOW_BY_COMPANY: Record<string, string> = {
+const GLOW_BY_EXPERIENCE: Record<string, string> = {
   aws: "#FF9900",
   rubrik: "#00B2A9",
   mitre: "#4285F4",
@@ -17,7 +17,8 @@ const GLOW_BY_COMPANY: Record<string, string> = {
   wakefield: "#4CBB17",
   "shpe @ virginia tech": "#72A9BE",
   "rocksat-x @ virginia tech": "#F3E81B",
+  "health bridge": "#F30C0C",
 };
 
 export const glowFor = (name: string, type: TimelineType) =>
-  GLOW_BY_COMPANY[name.toLowerCase()] ?? GLOW_BY_TYPE[type];
+  GLOW_BY_EXPERIENCE[name.toLowerCase()] ?? GLOW_BY_TYPE[type];
