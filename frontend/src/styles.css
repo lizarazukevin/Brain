@@ -413,27 +413,68 @@
    9. Prose
    Markdown colors for @tailwindcss/typography.
    ========================================================================== */
-.docs-prose h2 {
-  color: var(--aura, var(--color-offwhite));
-}
-
 .docs-prose {
-  --tw-prose-body: var(--color-offwhite);
+  --tw-prose-body: color-mix(in srgb, var(--color-offwhite) 90%, transparent);
   --tw-prose-headings: var(--color-offwhite);
   --tw-prose-lead: var(--color-offwhite);
-  --tw-prose-links: var(--color-llama);
-  --tw-prose-bold: var(--color-offwhite);
+  --tw-prose-links: var(--color-gold);
+  --tw-prose-bold: var(--color-gold);
   --tw-prose-counters: var(--color-gold);
   --tw-prose-bullets: var(--aura, var(--color-gold));
   --tw-prose-hr: var(--color-space-border);
   --tw-prose-quotes: var(--color-offwhite);
   --tw-prose-quote-borders: var(--aura, var(--color-llama));
   --tw-prose-captions: var(--color-gold);
-  --tw-prose-code: var(--color-llama);
+  --tw-prose-code: var(--color-offwhite);
   --tw-prose-pre-code: var(--color-offwhite);
   --tw-prose-pre-bg: var(--color-space-light);
   --tw-prose-th-borders: var(--color-space-border);
   --tw-prose-td-borders: var(--color-space-border);
+
+  line-height: 1.75;
+
+  h2 {
+    color: var(--aura, var(--color-offwhite));
+    margin-top: 2.25em;
+  }
+  h3 {
+    margin-top: 1.75em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.25;
+  }
+  li {
+    margin-block: 0.35em;
+  }
+
+  strong {
+    font-weight: 750;
+  }
+  em {
+    color: var(--color-gold);
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :not(pre) > code {
+    background: var(--color-space-dark);
+    border-radius: 0.15em;
+    padding: 0.15em 0.45em;
+    font-size: 0.86em;
+    font-weight: 400;
+  }
+  a code {
+    color: var(--tw-prose-links);
+  }
+  code::before,
+  code::after {
+    content: none;
+  }
 }
 
 /* Obsidian-style callouts (rehype-callouts), tinted by --aura when one is set. */
