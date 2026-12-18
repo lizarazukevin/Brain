@@ -9,7 +9,7 @@ export function StatsLayout({ stats, detail = false }: StatsLayoutProps) {
   const detailStyle = detail ? "text-(--aura)" : "text-llama";
 
   return (
-    <dl className="flex flex-wrap gap-x-6 gap-y-2 short:flex-nowrap">
+    <dl className="flex flex-nowrap gap-x-6 gap-y-2">
       {stats.map(({ label, value }) => (
         <div key={label}>
           <dt className="text-[10px] font-bold tracking-wider text-gold/60 uppercase">{label}</dt>
