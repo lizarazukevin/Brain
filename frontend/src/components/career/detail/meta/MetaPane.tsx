@@ -20,7 +20,7 @@ const STATUS_TONE: Record<TimelineItem["status"], string> = {
 function metadataRows(item: TimelineItem): DetailRow[] {
   return [
     ...(item.subtitle ? [{ label: "Company", value: item.subtitle }] : []),
-    { label: "Location", value: item.location },
+    ...(item.location ? [{ label: "Location", value: item.location }] : []),
     { label: "Dates", value: formatNumericRange(item.startDate, item.endDate) },
     ...(item.details ?? []),
     {
