@@ -1,5 +1,5 @@
 import { useProfile } from "#/hooks";
-import { Session, SessionStack } from "#/layout";
+import { Session, SessionDivider, SessionStack } from "#/layout";
 
 import { TypewriterTitles } from "./animation/TypewriterTitles";
 import { FeaturedProjects, ProfileBio, VisualFeed, ConnectLinks } from "./content";
@@ -28,6 +28,8 @@ export function Home() {
             <FeaturedProjects />
           </SessionStack>
         </div>
+
+        <SessionDivider className="md:hidden" />
 
         <div className="md:pl-6 flex flex-col pt-6 md:pt-0 pb-6 md:pb-0">
           <SessionStack>

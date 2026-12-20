@@ -48,8 +48,8 @@ export function MetaPane({ item }: { item: TimelineItem }) {
   const logo = <CompanyLogo item={item} size="lg" />;
 
   return (
-    <aside className="flex flex-col border-b border-space-border/60 md:min-h-0 md:overflow-y-auto md:border-r md:border-b-0">
-      <SessionStack dividerPercent={85}>
+    <aside className="flex flex-col md:min-h-0 md:overflow-y-auto md:border-r">
+      <SessionStack dividerPercent={95}>
         <Session inset title="METADATA">
           {item.url ? (
             <a

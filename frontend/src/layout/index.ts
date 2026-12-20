@@ -9,6 +9,7 @@ export { focusWhileMounted } from "./panel/focusWhileMounted";
 export { SpaceScene } from "./scene/SpaceScene";
 
 export { Session } from "./session/Session";
+export { SessionDivider } from "./session/SessionDivider";
 export { SessionStack } from "./session/SessionStack";
 
 export { StatsLayout } from "./stats/StatsLayout";

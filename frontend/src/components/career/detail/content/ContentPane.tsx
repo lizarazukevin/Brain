@@ -9,7 +9,7 @@ import type { TimelineItem } from "../../data/types";
 export function ContentPane({ item }: { item: TimelineItem }) {
   return (
     <div className="md:min-h-0 md:overflow-y-auto">
-      <SessionStack dividerPercent={85}>
+      <SessionStack dividerPercent={95}>
         {item.summary && (
           <Session inset title="OBJECTIVE">
             <p className="text-sm leading-relaxed text-offwhite/85">{item.summary}</p>
