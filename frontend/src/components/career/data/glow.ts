@@ -19,6 +19,7 @@ const GLOW_BY_EXPERIENCE: Record<string, string> = {
   "rocksat-x @ virginia tech": "#F3E81B",
   "health bridge": "#F30C0C",
   quri: "#0058FF",
+  brain: "#d16834",
 };
 
 export const glowFor = (name: string, type: TimelineType) =>
