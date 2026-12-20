@@ -13,7 +13,7 @@ export function EscLink() {
   return (
     <CloseLink
       aria-label="Go back"
-      className="shrink-0 text-gold/80 text-xs transition-colors hover:text-(--aura)"
+      className="shrink-0 text-gold/80 text-xs transition-colors hover:text-white"
     >
       [ ESC ]
     </CloseLink>
