@@ -6,6 +6,7 @@ import { Pill } from "#/components/ui";
 import { formatNumericRange } from "../../data/dates";
 import { getTypePill } from "../../data/typePill";
 import { CompanyLogo } from "../../logo";
+import { CareerShareButton } from "../../share";
 
 import type { TimelineItem } from "../../data/types";
 
@@ -58,6 +59,7 @@ function CardHeading({ item }: { item: TimelineItem }) {
         </h3>
         <span aria-hidden className="mt-2 block h-0.75 w-9 rounded-full bg-(--aura)" />
       </div>
+      <CareerShareButton item={item} />
     </div>
   );
 }

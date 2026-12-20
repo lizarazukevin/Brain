@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { PageHeader, EscLink, SessionDivider, SlideOverPanel, StatsLayout } from "#/layout";
 
 import { detailStats } from "../data/stats";
+import { CareerShareButton } from "../share";
 import { ContentPane } from "./content";
 import { MetaPane } from "./meta";
 
@@ -20,7 +21,12 @@ export function CareerDetail({ item }: { item: TimelineItem }) {
           </Fragment>
         }
         title={item.title}
-        action={<EscLink />}
+        action={
+          <div className="flex items-center gap-3">
+            <CareerShareButton item={item} variant="text" />
+            <EscLink />
+          </div>
+        }
         aside={<StatsLayout stats={detailStats(item)} detail />}
       />
       <div className="flex-1 overflow-y-auto">
