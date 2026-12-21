@@ -5,7 +5,7 @@ import { percentOf } from "./spineMath";
 
 import type { YearGroup } from "../../data/yearGroup";
 import type { Axis, TimelineDrag } from "../scroll/useTimelineScroll";
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 
 type SpineTrackProps = {
   /** "y" is the desktop gutter; "x" is the phone strip. */
@@ -32,10 +32,24 @@ export function SpineTrack({ axis = "y", years, focus, drag, scrollToIndex }: Sp
   const along = (pct: number): CSSProperties =>
     vertical ? { top: `${pct}%` } : { left: `${pct}%` };
 
+  function jumpToNearest(e: MouseEvent<HTMLDivElement>) {
+    const track = trackRef.current;
+    if (!track || count < 2) return;
+
+    const rect = track.getBoundingClientRect();
+    const fraction = vertical
+      ? (e.clientY - rect.top) / rect.height
+      : (e.clientX - rect.left) / rect.width;
+
+    const index = Math.round(Math.min(Math.max(fraction, 0), 1) * (count - 1));
+    scrollToIndex(index);
+  }
+
   return (
     <div className={vertical ? "relative h-full" : "relative h-8 w-full"}>
       <div
         ref={trackRef}
+        onClick={jumpToNearest}
         className={
           vertical ? "absolute inset-y-2.5 w-full short:inset-y-5" : "absolute inset-x-3 h-full"
         }
