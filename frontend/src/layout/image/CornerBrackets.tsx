@@ -14,7 +14,7 @@ export function CornerBrackets() {
         <span
           key={corner}
           aria-hidden="true"
-          className={`pointer-events-none absolute size-4 border-llama/80 ${corner}`}
+          className={`pointer-events-none absolute size-4 border-[color-mix(in_srgb,var(--aura,var(--color-llama))_80%,transparent)] ${corner}`}
         />
       ))}
     </Fragment>
