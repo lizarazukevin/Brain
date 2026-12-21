@@ -14,33 +14,49 @@ const LINK_ICONS: Record<Link["kind"], LucideIcon> = {
   other: Globe,
 };
 
+const RANK: Record<Link["kind"] | "download", number> = {
+  repo: 0,
+  demo: 1,
+  other: 2,
+  article: 3,
+  paper: 4,
+  download: 5,
+};
+
+type Asset = { key: string; href: string; title: string; Icon: LucideIcon; rank: number };
+
 /** External links, then downloadable files. */
 export function AssetList({ links, files }: AssetListProps) {
+  const assets: Asset[] = [
+    ...links.map((l) => ({
+      key: `link:${l.url}`,
+      href: l.url,
+      title: l.title,
+      Icon: LINK_ICONS[l.kind],
+      rank: RANK[l.kind],
+    })),
+    ...files.map((f) => ({
+      key: `file:${f.file}`,
+      href: f.file,
+      title: f.title,
+      Icon: Download,
+      rank: RANK.download,
+    })),
+  ].sort((a, b) => a.rank - b.rank);
+
   return (
     <ul className="flex flex-col items-start gap-2 text-sm">
-      {links.map((l) => {
-        const Icon = LINK_ICONS[l.kind];
-
-        return (
-          <li key={l.url} className="text-llama transition-colors hover:text-offwhite">
-            <a href={l.url} {...NEW_TAB}>
-              &gt;{" "}
-              <span className="inline-flex items-center">
-                [<Icon className="size-3.5" />]
-              </span>{" "}
-              {l.title}
-            </a>
-          </li>
-        );
-      })}
-      {files.map((f) => (
-        <li key={f.file} className="text-llama transition-colors hover:text-offwhite">
-          <a href={f.file} {...NEW_TAB}>
+      {assets.map(({ key, href, title, Icon }) => (
+        <li
+          key={key}
+          className="text-(--aura,var(--color-llama)) transition-colors hover:text-offwhite"
+        >
+          <a href={href} {...NEW_TAB}>
             &gt;{" "}
             <span className="inline-flex items-center">
-              [<Download className="size-3.5" />]
+              [<Icon className="size-3.5" />]
             </span>{" "}
-            {f.title}
+            {title}
           </a>
         </li>
       ))}
