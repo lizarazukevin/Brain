@@ -20,6 +20,7 @@ const GLOW_BY_EXPERIENCE: Record<string, string> = {
   "health bridge": "#F30C0C",
   quri: "#0058FF",
   brain: "#d16834",
+  "augmented reality transit": "#6BFD6B",
 };
 
 export const glowFor = (name: string, type: TimelineType) =>
