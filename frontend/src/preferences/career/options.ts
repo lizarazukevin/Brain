@@ -1,7 +1,7 @@
 import type { TimelineFilter } from "#/components/career/data/types";
 
 export type TimelineViewMode = "grid" | "list";
-export type SortOrder = "newest" | "oldest";
+export type TimelineSortOrder = "newest" | "oldest";
 
 export const PREF_COOKIES = {
   view: "timeline-view",
@@ -14,8 +14,8 @@ const oneOf =
   (value: unknown): T =>
     options.find((option) => option === value) ?? fallback;
 
-export const parseViewMode = oneOf<TimelineViewMode>(["grid", "list"], "grid");
-export const parseSortOrder = oneOf<SortOrder>(["newest", "oldest"], "newest");
+export const parseTimelineViewMode = oneOf<TimelineViewMode>(["grid", "list"], "grid");
+export const parseSortOrder = oneOf<TimelineSortOrder>(["newest", "oldest"], "newest");
 export const parseFilter = oneOf<TimelineFilter>(
   ["all", "experience", "project", "education"],
   "all",

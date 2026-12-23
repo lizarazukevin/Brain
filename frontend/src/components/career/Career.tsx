@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { PageHeader, StatsLayout } from "#/layout";
 import { usePreference } from "#/preferences";
@@ -10,14 +10,20 @@ import { useTimelineItems } from "./data/useTimelineItems";
 import { countByType, selectYears } from "./data/yearGroup";
 import { CareerTimeline } from "./timeline";
 
-import type { TimelineViewMode } from "#/preferences/career";
-import type { TimelineFilter } from "./data/types";
+import type { TimelineViewMode, TimelineSortOrder, TimelineFilter } from "#/preferences/career";
 
-export function Career({ initialView }: { initialView: TimelineViewMode }) {
+type CareerProps = {
+  initialViewMode: TimelineViewMode;
+  initialFilter: TimelineFilter;
+  initialSortOrder: TimelineSortOrder;
+};
+
+export function Career({ initialViewMode, initialFilter, initialSortOrder }: CareerProps) {
   const items = useTimelineItems();
-  const [filter, setFilter] = useState<TimelineFilter>("all");
-  const [newestFirst, setNewestFirst] = useState(true);
-  const [view, setView] = usePreference(PREF_COOKIES.view, initialView);
+  const [viewMode, setViewMode] = usePreference(PREF_COOKIES.view, initialViewMode);
+  const [filter, setFilter] = usePreference(PREF_COOKIES.filter, initialFilter);
+  const [sortOrder, setSortOrder] = usePreference(PREF_COOKIES.sort, initialSortOrder);
+  const newestFirst = sortOrder === "newest";
 
   const stats = useMemo(() => timelineStats(items), [items]);
   const counts = useMemo(() => countByType(items), [items]);
@@ -28,13 +34,13 @@ export function Career({ initialView }: { initialView: TimelineViewMode }) {
 
   const controls = (
     <TimelineControls
-      filter={filter}
       counts={counts}
+      filter={filter}
       onFilterChange={setFilter}
       newestFirst={newestFirst}
-      onSortToggle={() => setNewestFirst((v) => !v)}
-      view={view}
-      onViewChange={setView}
+      onSortToggle={() => setSortOrder(newestFirst ? "oldest" : "newest")}
+      view={viewMode}
+      onViewChange={setViewMode}
     />
   );
 
@@ -47,8 +53,8 @@ export function Career({ initialView }: { initialView: TimelineViewMode }) {
       />
 
       <CareerTimeline
-        key={`${filter}-${newestFirst}`}
-        view={view}
+        key={`${filter}-${sortOrder}`}
+        view={viewMode}
         years={years}
         controls={controls}
       />

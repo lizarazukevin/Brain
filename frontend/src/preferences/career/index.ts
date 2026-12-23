@@ -1,3 +1,4 @@
-export type { TimelineViewMode } from "./options";
+export type { TimelineViewMode, TimelineSortOrder } from "./options";
+export type { TimelineFilter } from "#/components/career/data/types";
 export { PREF_COOKIES } from "./options";
-export { getTimelinePreferences } from "./functions";
+export { getCareerPreferences } from "./functions";

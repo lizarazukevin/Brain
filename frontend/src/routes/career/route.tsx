@@ -8,12 +8,12 @@ import {
   projectsQueryOptions,
   workExperiencesQueryOptions,
 } from "#/hooks/usePortfolio";
-import { getTimelinePreferences } from "#/preferences/career";
+import { getCareerPreferences } from "#/preferences/career/functions";
 
 export const Route = createFileRoute("/career")({
   loader: async ({ context: { queryClient } }) => {
     const [preferences] = await Promise.all([
-      getTimelinePreferences(),
+      getCareerPreferences(),
       queryClient.query(workExperiencesQueryOptions()),
       queryClient.query(projectsQueryOptions()),
       queryClient.query(educationQueryOptions()),
@@ -37,7 +37,11 @@ function CareerLayout() {
         className="career-dim absolute inset-0 flex flex-col p-4 sm:p-8 short:p-6"
         inert={detailOpen}
       >
-        <Career initialView={preferences.view} />
+        <Career
+          initialViewMode={preferences.view}
+          initialFilter={preferences.filter}
+          initialSortOrder={preferences.sort}
+        />
       </div>
       <Outlet />
     </Fragment>
