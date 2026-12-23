@@ -19,7 +19,7 @@ export const PILL_STYLES: Record<string, PillStyle> = {
   part_time: { label: "PT", title: "Part-Time", color: WORK },
   internship: { label: "INTERN", title: "Internship", color: WORK },
   research: { label: "RESEARCH", title: "Research", color: WORK },
-  design_team: { label: "TEAM", title: "Design Team", color: BUILD },
+  design_team: { label: "TEAM", title: "Design Team", color: WORK },
   executive: { label: "EXEC", title: "Executive", color: WORK },
   degree: { label: "DEGREE", title: "Degree", color: SCHOOL },
   project: { label: "PROJECT", title: "Project", color: BUILD },
