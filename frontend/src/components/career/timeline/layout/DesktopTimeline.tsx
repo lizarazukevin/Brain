@@ -12,7 +12,7 @@ export function DesktopTimeline({ years }: TimelineBodyProps) {
     <div ref={shellRef} className="flex min-h-0 min-w-0 flex-1">
       <SpineLabels years={years} focus={focus} onSelect={scrollToIndex} />
 
-      <div className="relative w-12 shrink-0">
+          <div className="relative ml-2 w-12 shrink-0">
         <SpineTrack years={years} focus={focus} drag={drag} scrollToIndex={scrollToIndex} />
       </div>
 
