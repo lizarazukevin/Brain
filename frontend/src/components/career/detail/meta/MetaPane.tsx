@@ -2,8 +2,8 @@ import { Pill } from "#/components/ui";
 import { Session, SessionStack } from "#/layout";
 
 import { formatNumericRange } from "../../data/dates";
-import { getTypePill } from "../../data/typePill";
 import { CompanyLogo } from "../../logo";
+import { TypePill } from "../../timeline/TypePill";
 import { AssetList } from "./AssetList";
 import { DetailList, type DetailRow } from "./DetailList";
 
@@ -23,14 +23,7 @@ function metadataRows(item: TimelineItem): DetailRow[] {
     ...(item.location ? [{ label: "Location", value: item.location }] : []),
     { label: "Dates", value: formatNumericRange(item.startDate, item.endDate) },
     ...(item.details ?? []),
-    {
-      label: "Type",
-      value: (
-        <div className="w-fit">
-          <Pill>{getTypePill(item).title}</Pill>
-        </div>
-      ),
-    },
+    { label: "Type", value: <TypePill item={item} /> },
     {
       label: "Status",
       value: (

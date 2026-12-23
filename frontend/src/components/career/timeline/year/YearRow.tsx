@@ -1,6 +1,7 @@
 import { useRef } from "react";
 
 import { OrbNode } from "#/components/ui/OrbNode";
+import { SessionDivider } from "#/layout";
 
 import { TimelineCard } from "../card/TimelineCard";
 import { useDragScroll } from "../scroll/useDragScroll";
@@ -50,8 +51,10 @@ export function YearRow({ group, index, onSelect }: YearRowProps) {
           <li
             aria-hidden
             role="presentation"
-            className="pointer-events-none absolute inset-x-0 top-6 border-t border-dashed border-space-border/60 short:hidden"
-          />
+            className="pointer-events-none absolute inset-x-0 top-6 short:hidden"
+          >
+            <SessionDivider dashed />
+          </li>
 
           {group.entries.map(({ item, continued }, i) => (
             <li key={item.id} className="relative z-10 flex shrink-0 flex-col">

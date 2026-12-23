@@ -1,4 +1,5 @@
 import type { YearGroup } from "../../data/yearGroup";
 import type { ReactNode } from "react";
 
-export type TimelineLayoutProps = { years: YearGroup[]; controls: ReactNode };
+export type TimelineBodyProps = { years: YearGroup[] };
+export type TimelineLayoutProps = TimelineBodyProps & { controls: ReactNode };

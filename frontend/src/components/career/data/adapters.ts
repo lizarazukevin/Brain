@@ -1,4 +1,5 @@
-import { glowFor } from "./glow.ts";
+import { glowFor } from "./glow";
+import { getPillStyle } from "./pillStyle";
 
 /** API records -> TimelineItem. */
 import type { WorkExperience, Project, Education, Attachments, Publishable } from "#/api/schemas";
@@ -13,6 +14,12 @@ const sharedFields = (x: Publishable & Attachments): Publishable & Attachments =
   files: x.files,
 });
 
+/** The type color for chrome, and the company aura, which falls back to it. */
+function colorFields(name: string, type: TimelineItem["type"], employmentType?: string) {
+  const pill = getPillStyle({ type, employmentType });
+  return { employmentType, pill, glowColor: glowFor(name, pill.color) };
+}
+
 export function adaptWorkExperience(exp: WorkExperience): TimelineItem {
   return {
     ...sharedFields(exp),
@@ -26,9 +33,8 @@ export function adaptWorkExperience(exp: WorkExperience): TimelineItem {
     summary: exp.objective,
     description: exp.description,
     skills: exp.skills,
-    employmentType: exp.employment_type,
-    glowColor: glowFor(exp.company, "experience"),
     logoUrl: exp.logo_url,
+    ...colorFields(exp.company, "experience", exp.employment_type),
   };
 }
 
@@ -45,9 +51,8 @@ export function adaptProject(proj: Project): TimelineItem {
     summary: proj.objective,
     description: proj.description,
     skills: proj.skills,
-    employmentType: "project",
-    glowColor: glowFor(proj.name, "project"),
     logoUrl: proj.logo_url,
+    ...colorFields(proj.name, "project", "project"),
   };
 }
 
@@ -69,9 +74,8 @@ export function adaptEducation(edu: Education): TimelineItem {
     summary: "",
     description: edu.description,
     skills: [],
-    employmentType: "degree",
-    glowColor: glowFor(edu.institution, "education"),
     logoUrl: edu.logo_url,
     details: details.length > 0 ? details : undefined,
+    ...colorFields(edu.institution, "education", "degree"),
   };
 }

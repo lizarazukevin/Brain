@@ -1,12 +1,3 @@
-/** Accent (`--aura`) color for an item, by company with a per-type fallback. */
-import type { TimelineType } from "./types";
-
-export const GLOW_BY_TYPE: Record<TimelineType, string> = {
-  experience: "#d16834",
-  project: "#ad8b5c",
-  education: "#f5f5f0",
-};
-
 const GLOW_BY_EXPERIENCE: Record<string, string> = {
   aws: "#FF9900",
   rubrik: "#00B2A9",
@@ -23,5 +14,5 @@ const GLOW_BY_EXPERIENCE: Record<string, string> = {
   "augmented reality transit": "#6BFD6B",
 };
 
-export const glowFor = (name: string, type: TimelineType) =>
-  GLOW_BY_EXPERIENCE[name.toLowerCase()] ?? GLOW_BY_TYPE[type];
+export const glowFor = (name: string, fallback: string) =>
+  GLOW_BY_EXPERIENCE[name.toLowerCase()] ?? fallback;

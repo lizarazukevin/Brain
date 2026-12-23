@@ -177,6 +177,16 @@
   box-shadow: 0 0 24px -6px color-mix(in srgb, var(--aura) 40%, transparent);
 }
 
+@utility border-tone {
+  border-color: color-mix(in srgb, var(--tone) 30%, transparent);
+}
+@utility bg-tone-tint {
+  background-color: color-mix(in srgb, var(--tone) 8%, transparent);
+}
+@utility shadow-tone {
+  box-shadow: 0 0 24px -6px color-mix(in srgb, var(--tone) 40%, transparent);
+}
+
 /* ==========================================================================
    6. Terminal chrome
    @layer components holds multi-property classes that utilities can override.

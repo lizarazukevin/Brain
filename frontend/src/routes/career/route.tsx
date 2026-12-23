@@ -8,14 +8,17 @@ import {
   projectsQueryOptions,
   workExperiencesQueryOptions,
 } from "#/hooks/usePortfolio";
+import { getTimelinePreferences } from "#/preferences/career";
 
 export const Route = createFileRoute("/career")({
-  loader: ({ context: { queryClient } }) => {
-    return Promise.all([
+  loader: async ({ context: { queryClient } }) => {
+    const [preferences] = await Promise.all([
+      getTimelinePreferences(),
       queryClient.query(workExperiencesQueryOptions()),
       queryClient.query(projectsQueryOptions()),
       queryClient.query(educationQueryOptions()),
     ]);
+    return { preferences };
   },
   component: CareerLayout,
   staticData: { fill: true },
@@ -23,16 +26,18 @@ export const Route = createFileRoute("/career")({
 });
 
 function CareerLayout() {
+  const { preferences } = Route.useLoaderData();
+
+  // guard against the timeline page being used while on a detail page
   const detailOpen = Boolean(useMatch({ from: "/career/$slug", shouldThrow: false }));
 
   return (
     <Fragment>
       <div
         className="career-dim absolute inset-0 flex flex-col p-4 sm:p-8 short:p-6"
-        data-detail={detailOpen || undefined}
         inert={detailOpen}
       >
-        <Career />
+        <Career initialView={preferences.view} />
       </div>
       <Outlet />
     </Fragment>

@@ -1,10 +1,11 @@
-import { Fragment, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
+import { ColorKey } from "../ColorKey";
 import { useDragScroll } from "../scroll/useDragScroll";
 import { useTimelineScroll } from "../scroll/useTimelineScroll";
 import { SpineLabels, SpineTrack } from "../spine";
+import { YearArrow } from "../year/YearArrow";
 import { YearColumn } from "../year/YearColumn";
-import { EmptyTimeline } from "./EmptyTimeline";
 
 import type { TimelineLayoutProps } from "./types";
 
@@ -17,9 +18,6 @@ type PhoneHeaderProps = {
   onNext: () => void;
 };
 
-const ARROW =
-  "flex size-7 items-center justify-center rounded-sm border border-space-border/50 text-gold/70 transition-colors hover:border-llama hover:text-llama disabled:pointer-events-none disabled:opacity-30";
-
 function PhoneTimelineHeader({
   year,
   controls,
@@ -29,7 +27,7 @@ function PhoneTimelineHeader({
   onNext,
 }: PhoneHeaderProps) {
   return (
-    <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
+    <div className="relative z-10 mb-3 flex shrink-0 items-center justify-between gap-2">
       <div className="flex items-center gap-3">
         <span
           aria-live="polite"
@@ -38,45 +36,19 @@ function PhoneTimelineHeader({
           {year}
         </span>
         <div className="flex gap-1">
-          <button
-            type="button"
-            aria-label="Previous year"
-            disabled={!canPrev}
-            onClick={onPrev}
-            className={ARROW}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            aria-label="Next year"
-            disabled={!canNext}
-            onClick={onNext}
-            className={ARROW}
-          >
-            ›
-          </button>
+          <YearArrow label="Previous year" direction="left" disabled={!canPrev} onClick={onPrev} />
+          <YearArrow label="Next year" direction="right" disabled={!canNext} onClick={onNext} />
         </div>
       </div>
-      <div className="flex items-center gap-2">{controls}</div>
+      {controls}
     </div>
   );
 }
 
-/** Header, horizontal spine, then one year per screen, swiped sideways. */
+/** Header, horizontal spine, color key, then one year per screen, swiped sideways. */
 export function PhoneTimeline({ years, controls }: TimelineLayoutProps) {
   const { shellRef, scrollRef, focus, scrollToIndex, drag } = useTimelineScroll(years, "x");
   const dragScroll = useDragScroll();
-  const count = years.length;
-
-  if (count === 0) {
-    return (
-      <Fragment>
-        <div className="mb-3 flex shrink-0 items-center justify-end gap-2">{controls}</div>
-        <EmptyTimeline className="flex-1" />
-      </Fragment>
-    );
-  }
 
   return (
     <div ref={shellRef} className="flex min-h-0 flex-1 flex-col">
@@ -84,14 +56,13 @@ export function PhoneTimeline({ years, controls }: TimelineLayoutProps) {
         year={years[focus]?.year}
         controls={controls}
         canPrev={focus > 0}
-        canNext={focus < count - 1}
+        canNext={focus < years.length - 1}
         onPrev={() => scrollToIndex(focus - 1)}
         onNext={() => scrollToIndex(focus + 1)}
       />
 
-      <div className="mb-5 flex shrink-0 items-center gap-3">
+      <div className="mb-3 flex shrink-0 items-center gap-3">
         <SpineLabels axis="x" years={years} focus={focus} onSelect={scrollToIndex} />
-
         <div className="min-w-0 flex-1">
           <SpineTrack
             axis="x"
@@ -102,6 +73,8 @@ export function PhoneTimeline({ years, controls }: TimelineLayoutProps) {
           />
         </div>
       </div>
+
+      <ColorKey className="mb-3 shrink-0 justify-center sm:hidden" />
 
       <div
         ref={scrollRef}
