@@ -25,7 +25,7 @@ const KEY =
 
 // Right of the top row; in landscape, a full-height right column with stacked buttons.
 const CONTROLS =
-  "short:relative short:z-10 short:col-start-2 short:row-span-2 short:row-start-1 short:*:flex-col";
+  "short:relative short:z-10 short:col-start-2 short:row-span-2 short:row-start-1 short:*:flex-col-reverse";
 
 // Fills the remaining space; in landscape, sits under the key.
 const BODY = "flex min-h-0 flex-1 short:col-start-1 short:row-start-2";

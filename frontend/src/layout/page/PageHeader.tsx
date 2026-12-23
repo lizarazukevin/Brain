@@ -19,7 +19,7 @@ export function PageHeader({ eyebrow, title, action, aside, inset = false }: Pag
   return (
     <header
       className={`shrink-0 border-b border-space-border/60 pb-8 short:pb-2 ${
-        inset ? "px-page pt-page" : "mb-8 short:mb-2"
+        inset ? "px-page pt-page" : "mb-8 short:mb-5"
       }`}
     >
       <Session title={eyebrow} action={action} flush>
