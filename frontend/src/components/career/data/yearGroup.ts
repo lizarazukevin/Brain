@@ -1,7 +1,7 @@
 /** Pure filtering, grouping and labeling of timeline items by year. */
 import { currentYear, yearOf } from "./dates";
 
-import type { TimelineFilter, TimelineItem } from "./types";
+import type { TimelineItem, TimelineFilter } from "./types";
 
 export type YearEntry = { item: TimelineItem; continued: boolean };
 export type YearGroup = { year: number; entries: YearEntry[] };
@@ -44,7 +44,9 @@ export function selectYears(
 ): YearGroup[] {
   const visible = filter === "all" ? items : items.filter((i) => i.type === filter);
   const groups = groupByYear(visible);
-  return newestFirst ? groups : groups.reverse();
+  if (newestFirst) return groups;
+
+  return groups.reverse().map((group) => ({ ...group, entries: group.entries.reverse() }));
 }
 
 /** NOW / LATEST on the newest year, ORIGIN on the oldest, else null. */
@@ -58,4 +60,14 @@ export function makeMarkerFor(years: YearGroup[]) {
     if (year === newest) return year === thisYear ? "NOW" : "LATEST";
     return year === oldest ? "ORIGIN" : null;
   };
+}
+
+/** For the list: each item appears only under the year it started. Drops on empty years. */
+export function groupByStartYear(years: YearGroup[]) {
+  return years
+    .map(({ year, entries }) => ({
+      year,
+      items: entries.filter((entry) => !entry.continued).map((entry) => entry.item),
+    }))
+    .filter((group) => group.items.length > 0);
 }

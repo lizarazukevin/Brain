@@ -1,12 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Fragment, type CSSProperties } from "react";
 
-import { Pill } from "#/components/ui";
-
 import { formatNumericRange } from "../../data/dates";
-import { getTypePill } from "../../data/typePill";
 import { CompanyLogo } from "../../logo";
 import { CareerShareButton } from "../../share";
+import { TypePill } from "../TypePill";
 
 import type { TimelineItem } from "../../data/types";
 
@@ -29,10 +27,10 @@ export function TimelineCard({ item }: { item: TimelineItem }) {
       className="group/card block w-90 shrink-0 outline-none"
     >
       <article
-        className="relative flex w-full flex-col overflow-hidden rounded-xl border border-aura bg-space-dark/90 backdrop-blur-md transition-shadow duration-300 hover:shadow-aura group-focus-visible/card:ring-2 group-focus-visible/card:ring-(--aura)/60"
-        style={{ "--aura": item.glowColor } as CSSProperties}
+        className="relative flex w-full flex-col overflow-hidden rounded-xl border border-tone bg-space-dark/90 backdrop-blur-md transition-shadow duration-300 hover:shadow-tone group-focus-visible/card:ring-2 group-focus-visible/card:ring-(--tone)/60"
+        style={{ "--aura": item.glowColor, "--tone": item.pill.color } as CSSProperties}
       >
-        <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-(--aura)" />
+        <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-(--tone)" />
 
         <div className="flex flex-col gap-4 p-4">
           <CardHeading item={item} />
@@ -72,7 +70,7 @@ function CardMeta({ item }: { item: TimelineItem }) {
         {item.subtitle}
       </p>
       <div className="justify-self-end">
-        <Pill>{getTypePill(item).title}</Pill>
+        <TypePill item={item} />
       </div>
 
       <p title={item.location} className={`text-sm text-gold/60 ${PEEK_TRUNCATE}`}>

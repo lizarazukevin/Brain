@@ -53,14 +53,14 @@ export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
         {active !== "all" && (
           <span
             aria-hidden
-            className="absolute -top-1 -right-1 size-2 rounded-full bg-llama sm:hidden short:block"
+            className="absolute -top-1 -right-1 size-2 rounded-full bg-llama lg:hidden short:block"
           />
         )}
-        <span className="hidden text-gold/50 sm:inline short:hidden">filter</span>
-        <span className="hidden text-llama sm:inline short:hidden">{active}</span>
+        <span className="hidden text-gold/50 lg:inline short:hidden">filter</span>
+        <span className="hidden text-llama lg:inline short:hidden">{active}</span>
         <span
           aria-hidden
-          className={`hidden transition-transform sm:inline ${open ? "rotate-180" : ""} short:hidden`}
+          className={`hidden transition-transform lg:inline short:hidden ${open ? "rotate-180" : ""}`}
         >
           ▾
         </span>

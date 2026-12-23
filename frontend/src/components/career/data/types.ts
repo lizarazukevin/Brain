@@ -1,4 +1,5 @@
 import type { Skill, Attachments, Publishable } from "#/api/schemas";
+import type { PillStyle } from "./pillStyle";
 
 export type { Link, Media, File } from "#/api/schemas/shared";
 
@@ -20,4 +21,5 @@ export interface TimelineItem extends Publishable, Attachments {
   glowColor: string;
   logoUrl: string | null;
   details?: { label: string; value: string }[];
+  pill: PillStyle;
 }

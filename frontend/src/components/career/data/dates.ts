@@ -17,9 +17,12 @@ const numericMonthYear = new Intl.DateTimeFormat("en-US", {
 export const yearOf = (date: string) => new Date(date).getUTCFullYear();
 export const currentYear = () => new Date().getUTCFullYear();
 
+const formatEnd = (format: Intl.DateTimeFormat, end: string | null) =>
+  end ? format.format(new Date(end)) : "PRESENT";
+
 function rangeFormatter(format: Intl.DateTimeFormat) {
   return (start: string, end: string | null) =>
-    `${format.format(new Date(start))} – ${end ? format.format(new Date(end)) : "PRESENT"}`;
+    `${format.format(new Date(start))} – ${formatEnd(format, end)}`;
 }
 
 /** "May 2024 – Aug 2024", open-ended: "May 2024 – PRESENT" */
