@@ -46,7 +46,7 @@ export function CompanyLogo({ item, size }: CompanyLogoProps) {
       fit="contain"
       fallback={
         <span
-          className={`flex size-full items-center justify-center bg-aura-tint font-bold text-(--aura) ${initial}`}
+          className={`flex size-full items-center justify-center bg-aura-tint font-bold text-[oklch(from_var(--aura)_min(l,0.55)_c_h)] ${initial}`}
         >
           {name.trim().charAt(0).toUpperCase()}
         </span>

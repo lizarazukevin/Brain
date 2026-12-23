@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { formatNumericRange } from "../../data/dates";
+import { formatEndDate, formatNumericDate } from "../../data/dates";
 import { CompanyLogo } from "../../logo";
 import { TypePill } from "../TypePill";
 
@@ -25,7 +25,7 @@ export function ListRow({ item }: { item: TimelineItem }) {
           {item.title}
         </span>
         {meta && (
-          <span title={meta} className="truncate text-xs text-gold/60">
+          <span title={meta} className="truncate text-xs text-gold/60 lg:text-center">
             {meta}
           </span>
         )}
@@ -34,8 +34,14 @@ export function ListRow({ item }: { item: TimelineItem }) {
       <span className="flex w-32 shrink-0 justify-end max-sm:sr-only">
         <TypePill item={item} />
       </span>
-      <span className="shrink-0 whitespace-nowrap text-xs text-gold/70">
-        {formatNumericRange(item.startDate, item.endDate)}
+      <span className="flex shrink-0 flex-col items-center whitespace-nowrap text-xs leading-tight text-gold/70 sm:flex-row sm:gap-[1ch]">
+        <span>{formatNumericDate(item.startDate)}</span>
+        <span aria-hidden className="text-gold/40">
+          <span className="sm:hidden">↓</span>
+          <span className="max-sm:hidden">→</span>
+        </span>
+        <span className="sr-only">to</span>
+        <span>{formatEndDate(item.endDate)}</span>
       </span>
     </Link>
   );

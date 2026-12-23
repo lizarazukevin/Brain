@@ -22,8 +22,11 @@ const formatEnd = (format: Intl.DateTimeFormat, end: string | null) =>
 
 function rangeFormatter(format: Intl.DateTimeFormat) {
   return (start: string, end: string | null) =>
-    `${format.format(new Date(start))} – ${formatEnd(format, end)}`;
+    `${format.format(new Date(start))} → ${formatEnd(format, end)}`;
 }
+
+export const formatNumericDate = (date: string) => numericMonthYear.format(new Date(date));
+export const formatEndDate = (end: string | null) => formatEnd(numericMonthYear, end);
 
 /** "May 2024 – Aug 2024", open-ended: "May 2024 – PRESENT" */
 export const formatRange = rangeFormatter(shortMonthYear);

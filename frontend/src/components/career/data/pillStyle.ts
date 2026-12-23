@@ -1,9 +1,9 @@
 import type { TimelineItem } from "./types";
 
 /** The whole pill palette: work, school, projects. */
-const WORK = "#6fe0cc";
-const SCHOOL = "#ff7a96";
-const BUILD = "#c3a6ff";
+const WORK = "var(--color-neptune)";
+const SCHOOL = "var(--color-llama)";
+const BUILD = "var(--color-offwhite)";
 
 export const PILL_TYPE_LEGEND = [
   { name: "work", color: WORK },

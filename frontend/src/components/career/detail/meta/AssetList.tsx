@@ -49,7 +49,7 @@ export function AssetList({ links, files }: AssetListProps) {
       {assets.map(({ key, href, title, Icon }) => (
         <li
           key={key}
-          className="text-(--aura,var(--color-llama)) transition-colors hover:text-offwhite"
+          className="text-(--aura,var(--color-llama)) transition-colors hover:text-[color-mix(in_srgb,var(--aura,var(--color-llama))_50%,gray)]"
         >
           <a href={href} {...NEW_TAB}>
             &gt;{" "}
