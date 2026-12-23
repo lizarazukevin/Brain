@@ -1,3 +1,4 @@
+import { Funnel, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { CONTROL_BUTTON } from "./controlButton";
@@ -40,16 +41,7 @@ export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
         onClick={() => setOpen((v) => !v)}
         className={`relative ${CONTROL_BUTTON}`}
       >
-        <svg
-          aria-hidden
-          viewBox="0 0 16 16"
-          className="size-3.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        >
-          <path d="M2 3h12L9.5 8.5V13l-3-1.5V8.5z" />
-        </svg>
+        <Funnel aria-hidden className="size-3.5" />
         {active !== "all" && (
           <span
             aria-hidden
@@ -58,12 +50,10 @@ export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
         )}
         <span className="hidden text-gold/50 lg:inline short:hidden">filter</span>
         <span className="hidden text-llama lg:inline short:hidden">{active}</span>
-        <span
+        <ChevronDown
           aria-hidden
-          className={`hidden transition-transform lg:inline short:hidden ${open ? "rotate-180" : ""}`}
-        >
-          ▾
-        </span>
+          className={`hidden size-3.5 transition-transform lg:inline short:hidden ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       {open && (
