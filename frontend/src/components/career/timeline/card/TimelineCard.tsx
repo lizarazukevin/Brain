@@ -10,11 +10,11 @@ import type { TimelineItem } from "../../data/types";
 
 /** `truncate` that lets go while the card is peeked open. */
 const PEEK_TRUNCATE =
-  "truncate group-hover/card:overflow-visible group-hover/card:text-clip group-hover/card:whitespace-normal group-focus-visible/card:overflow-visible group-focus-visible/card:text-clip group-focus-visible/card:whitespace-normal";
+  "truncate short:truncate! group-hover/card:overflow-visible group-hover/card:text-clip group-hover/card:whitespace-normal group-focus-visible/card:overflow-visible group-focus-visible/card:text-clip group-focus-visible/card:whitespace-normal";
 
 /** Collapsed by default; opens briskly, closes slowly so the retreat is calm. */
 const REVEAL_MOTION =
-  "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-650 ease-in-out motion-reduce:transition-none " +
+  "grid grid-rows-[0fr] opacity-0 short:hidden transition-[grid-template-rows,opacity] duration-650 ease-in-out motion-reduce:transition-none " +
   "group-hover/card:grid-rows-[1fr] group-hover/card:opacity-100 group-hover/card:duration-380 group-hover/card:ease-out " +
   "group-focus-visible/card:grid-rows-[1fr] group-focus-visible/card:opacity-100 group-focus-visible/card:duration-380 group-focus-visible/card:ease-out";
 
