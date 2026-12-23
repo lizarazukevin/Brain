@@ -50,9 +50,9 @@ export function SpineTrack({ axis = "y", years, focus, drag, scrollToIndex }: Sp
       <div
         ref={trackRef}
         onClick={jumpToNearest}
-        className={
+        className={`cursor-pointer ${
           vertical ? "absolute inset-y-2.5 w-full short:inset-y-5" : "absolute inset-x-3 h-full"
-        }
+        }`}
       >
         <span
           aria-hidden
