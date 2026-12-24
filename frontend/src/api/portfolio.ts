@@ -1,3 +1,4 @@
+import { blogListSchema } from "#/api/schemas/blog.ts";
 import { educationListSchema } from "#/api/schemas/education.ts";
 import { profileSchema } from "#/api/schemas/profile.ts";
 import { projectListSchema } from "#/api/schemas/project.ts";
@@ -29,4 +30,9 @@ export function getProjects(signal?: AbortSignal) {
 /** Fetches all education degrees. */
 export function getEducation(signal?: AbortSignal) {
   return apiClient("/portfolio/education/", { schema: educationListSchema, signal });
+}
+
+/** Fetches all blog entries. **/
+export function getBlogs(signal?: AbortSignal) {
+  return apiClient("/portfolio/blogs/", { schema: blogListSchema, signal });
 }

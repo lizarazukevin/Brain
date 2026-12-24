@@ -1,6 +1,7 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import {
+  getBlogs,
   getEducation,
   getProfile,
   getProjects,
@@ -24,6 +25,7 @@ export const workExperiencesQueryOptions = () =>
 export const projectsQueryOptions = () => resourceQueryOptions("projects", getProjects);
 export const educationQueryOptions = () => resourceQueryOptions("education", getEducation);
 export const statsQueryOptions = () => resourceQueryOptions("stats", getStats);
+export const blogQueryOptions = () => resourceQueryOptions("blogs", getBlogs);
 
 /**
  * These resources are preloaded by route loaders, components read them with `useSuspenseQuery`.
@@ -35,3 +37,4 @@ export const useWorkExperiences = () => useSuspenseQuery(workExperiencesQueryOpt
 export const useProjects = () => useSuspenseQuery(projectsQueryOptions());
 export const useEducation = () => useSuspenseQuery(educationQueryOptions());
 export const useStats = () => useSuspenseQuery(statsQueryOptions());
+export const useBlogs = () => useSuspenseQuery(blogQueryOptions());
