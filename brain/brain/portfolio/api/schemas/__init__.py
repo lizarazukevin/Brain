@@ -1,3 +1,4 @@
+from .blog import BlogSchema
 from .education import EducationSchema
 from .profile import ProfileSchema
 from .project import ProjectSchema
@@ -14,6 +15,7 @@ from .work_experience import WorkExperienceUpdateSchema
 
 __all__ = [
     "AttachmentsSchema",
+    "BlogSchema",
     "EducationSchema",
     "FileSchema",
     "LinkSchema",
