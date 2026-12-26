@@ -74,7 +74,7 @@ export function PhoneTimeline({ years, controls }: TimelineLayoutProps) {
         </div>
       </div>
 
-      <ColorKey className="mb-3 shrink-0 justify-center sm:hidden" />
+      <ColorKey className="mb-6 shrink-0 justify-center sm:hidden" />
 
       <div
         ref={scrollRef}
