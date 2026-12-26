@@ -1,7 +1,8 @@
-import { Fragment, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 
 import { FramedImage } from "#/layout";
 
+import { useFadeX } from "../../../timeline/scroll/useScrollFade.ts";
 import { ImageZoom } from "./ImageZoom";
 
 import type { Media } from "#/api/schemas/shared";
@@ -9,10 +10,17 @@ import type { Media } from "#/api/schemas/shared";
 /** Thumbnails in a horizontal scroller; clicking one enlarges it over the panel. */
 export function Gallery({ media }: { media: Media[] }) {
   const [zoomed, setZoomed] = useState<Media | null>(null);
+  const scrollerRef = useRef<HTMLUListElement>(null);
+  const edges = useFadeX(scrollerRef);
 
   return (
     <Fragment>
-      <ul className="-mx-1 flex snap-x gap-3 overflow-x-auto overscroll-x-contain px-1 pb-2">
+      <ul
+        ref={scrollerRef}
+        data-start={edges.start ? "" : undefined}
+        data-end={edges.end ? "" : undefined}
+        className="fade-x -mx-1 flex items-center gap-3 overflow-x-auto overscroll-x-contain hide-scrollbar p-2"
+      >
         {media.map((m) => (
           <li key={m.image} className="w-28 shrink-0 snap-start">
             <button
