@@ -15,6 +15,7 @@ type ImageZoomProps = {
 const NAV_BUTTON =
   "z-10 rounded-full border border-gold/25 bg-space-dark/70 p-2.5 text-gold/80 backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 " +
   "lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:p-2 " +
+  "short:static! short:translate-y-0! " +
   "not-aria-disabled:cursor-pointer not-aria-disabled:hover:border-gold/50 not-aria-disabled:hover:text-gold aria-disabled:opacity-20";
 
 const SIDE = {
@@ -66,7 +67,7 @@ export function ImageZoom({ media, index, onIndexChange, onClose }: ImageZoomPro
       ref={focusWhileMounted}
       tabIndex={-1}
       onKeyDown={onKeyDown}
-      className="absolute inset-0 z-20 flex flex-col bg-space-dark/97 outline-none"
+      className="absolute inset-0 z-20 flex flex-col bg-space-dark/97 outline-none short:grid short:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] short:grid-rows-[minmax(0,1fr)]"
     >
       <button
         type="button"
@@ -74,7 +75,7 @@ export function ImageZoom({ media, index, onIndexChange, onClose }: ImageZoomPro
         onClick={onClose}
         className="flex min-h-0 w-full flex-1 justify-center py-4 outline-none sm:py-8 short:py-3"
       >
-        <span className={`flex w-full max-w-2xl px-4 ${hasMultiple ? "lg:px-16" : ""}`}>
+        <span className={`flex w-full max-w-2xl px-4 ${hasMultiple ? "lg:px-16 short:px-4!" : ""}`}>
           <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 @container-size">
             <img
               src={current.image}
@@ -91,9 +92,9 @@ export function ImageZoom({ media, index, onIndexChange, onClose }: ImageZoomPro
       </button>
 
       {hasMultiple && (
-        <div className="flex shrink-0 items-center justify-center gap-6 pb-4 short:pb-2">
+        <div className="flex shrink-0 items-center justify-center gap-6 pb-4 short:grid short:grid-cols-2 short:place-content-center short:justify-items-center short:gap-3 short:px-2 short:pb-0">
           <NavButton direction="previous" disabled={index === 0} onClick={() => go(-1)} />
-          <span className="min-w-[7ch] text-center text-xs text-gold/70">
+          <span className="min-w-[7ch] text-center text-xs text-gold/70 short:order-last short:col-span-2">
             {index + 1} / {media.length}
           </span>
           <NavButton direction="next" disabled={index === media.length - 1} onClick={() => go(1)} />
