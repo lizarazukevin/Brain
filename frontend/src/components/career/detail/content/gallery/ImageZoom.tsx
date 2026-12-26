@@ -13,8 +13,14 @@ type ImageZoomProps = {
 };
 
 const NAV_BUTTON =
-  "pointer-events-auto absolute top-1/2 z-10 -translate-y-1/2 rounded-full border border-gold/25 bg-space-dark/70 p-2 text-gold/80 backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 " +
+  "z-10 rounded-full border border-gold/25 bg-space-dark/70 p-2.5 text-gold/80 backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 " +
+  "lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:p-2 " +
   "not-aria-disabled:cursor-pointer not-aria-disabled:hover:border-gold/50 not-aria-disabled:hover:text-gold aria-disabled:opacity-20";
+
+const SIDE = {
+  previous: "lg:left-[max(0.5rem,calc(50%-20.5rem))]",
+  next: "lg:right-[max(0.5rem,calc(50%-20.5rem))]",
+};
 
 type NavButtonProps = { direction: "previous" | "next"; disabled: boolean; onClick: () => void };
 
@@ -29,7 +35,7 @@ function NavButton({ direction, disabled, onClick }: NavButtonProps) {
       aria-label={isPrevious ? "Previous image" : "Next image"}
       aria-disabled={disabled}
       onClick={onClick}
-      className={`${NAV_BUTTON} ${isPrevious ? "left-2" : "right-2"}`}
+      className={`${NAV_BUTTON} ${SIDE[direction]}`}
     >
       <Icon aria-hidden className="size-5" />
     </button>
@@ -46,25 +52,30 @@ export function ImageZoom({ media, index, onIndexChange, onClose }: ImageZoomPro
     if (next >= 0 && next < media.length) onIndexChange(next);
   };
 
-  const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!["Escape", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
     e.stopPropagation();
-    if (e.key === "Escape") onClose();
-    else go(e.key === "ArrowLeft" ? -1 : 1);
+    if (e.key === "Escape") return onClose();
+    // Take focus off a clicked arrow so it doesn't light up.
+    e.currentTarget.focus();
+    go(e.key === "ArrowLeft" ? -1 : 1);
   };
 
   return (
-    <div className="absolute inset-0 z-20" onKeyDown={onKeyDown}>
+    <div
+      ref={focusWhileMounted}
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+      className="absolute inset-0 z-20 flex flex-col bg-space-dark/97 outline-none"
+    >
       <button
         type="button"
-        ref={focusWhileMounted}
         aria-label="Close image preview"
         onClick={onClose}
-        className="flex size-full justify-center bg-space-dark/97 py-4 outline-none sm:py-8 short:py-6"
+        className="flex min-h-0 w-full flex-1 justify-center py-4 outline-none sm:py-8 short:py-3"
       >
-        <span className={`flex w-full max-w-2xl ${hasMultiple ? "px-12" : "px-4"}`}>
-          {/* A size container, so the image can measure the room it has. */}
-          <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 [container-type:size]">
+        <span className={`flex w-full max-w-2xl px-4 ${hasMultiple ? "lg:px-16" : ""}`}>
+          <span className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 @container-size">
             <img
               src={current.image}
               alt={current.caption}
@@ -80,8 +91,11 @@ export function ImageZoom({ media, index, onIndexChange, onClose }: ImageZoomPro
       </button>
 
       {hasMultiple && (
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-full max-w-2xl -translate-x-1/2">
+        <div className="flex shrink-0 items-center justify-center gap-6 pb-4 short:pb-2">
           <NavButton direction="previous" disabled={index === 0} onClick={() => go(-1)} />
+          <span className="min-w-[7ch] text-center text-xs text-gold/70">
+            {index + 1} / {media.length}
+          </span>
           <NavButton direction="next" disabled={index === media.length - 1} onClick={() => go(1)} />
         </div>
       )}
