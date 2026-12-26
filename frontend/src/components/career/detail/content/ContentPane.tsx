@@ -8,7 +8,7 @@ import type { TimelineItem } from "../../data/types";
 /** Right column: objective, skills, description, gallery. */
 export function ContentPane({ item }: { item: TimelineItem }) {
   return (
-    <div className="md:min-h-0 md:overflow-y-auto">
+    <div className="min-w-0 md:min-h-0 md:overflow-y-auto">
       <SessionStack dividerPercent={95}>
         {item.summary && (
           <Session inset title="OBJECTIVE">

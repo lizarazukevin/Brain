@@ -15,28 +15,26 @@ export function TerminalFooter() {
   const onCareer = Boolean(useMatch({ from: "/career", shouldThrow: false }));
 
   return (
-    <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-between bg-space-light/50 border-t border-space-border font-mono text-[11px] sm:text-xs text-gold/80 short:order-first short:w-28 short:shrink-0 short:flex-col short:flex-nowrap short:items-stretch short:justify-start short:border-t-0 short:border-r">
-      <div className="hidden sm:flex short:hidden items-center gap-4 px-6 py-2 w-full sm:w-auto">
+    <div className="flex items-center justify-between bg-space-light/50 border-t border-space-border font-mono text-[11px] sm:text-xs text-gold/80 short:order-first short:w-28 short:shrink-0 short:flex-col short:flex-nowrap short:items-stretch short:justify-start short:border-t-0 short:border-r">
+      <div className="hidden sm:flex short:hidden flex-wrap items-center gap-x-4 gap-y-1 px-6 py-2 w-full sm:w-auto">
         {onCareer ? (
           <ColorKey />
         ) : (
           <Fragment>
-            <span>
+            <span className="whitespace-nowrap">
               REPOS: <span className="text-offwhite">{repos ?? "--"}</span>
             </span>
-            <span className="text-space-border">|</span>
-            <span>
+            <span className="whitespace-nowrap">
               PRS: <span className="text-offwhite">{prs ?? "--"}</span>
             </span>
-            <span className="text-space-border">|</span>
-            <span>
+            <span className="whitespace-nowrap">
               ARTICLES: <span className="text-offwhite">{articles ?? "--"}</span>
             </span>
           </Fragment>
         )}
       </div>
 
-      <nav className="flex w-full sm:w-auto border-t sm:border-t-0 sm:border-l border-space-border short:h-full short:flex-col short:border-0">
+      <nav className="flex shrink-0 w-full sm:w-auto sm:self-stretch border-t sm:border-t-0 sm:border-l border-space-border short:h-full short:flex-col short:border-0">
         <WarpLink to="/" label="HOME" />
         <WarpLink to="/career" label="CAREER" />
         <WarpLink to="/blog" label="BLOG" />
