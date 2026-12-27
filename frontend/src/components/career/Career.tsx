@@ -47,7 +47,7 @@ export function Career({ initialViewMode, initialFilter, initialSortOrder }: Car
   return (
     <div className="flex min-h-0 flex-1 flex-col font-mono">
       <PageHeader
-        eyebrow="SYSTEM.LOG"
+        eyebrow="SYSTEM.SERVICE.LOG"
         title="Career Timeline"
         aside={<StatsLayout stats={stats} />}
       />

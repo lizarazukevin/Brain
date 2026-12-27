@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogRouteRouteImport } from './routes/blog/route'
 import { Route as CareerRouteRouteImport } from './routes/career/route'
 import { Route as CareerSlugRouteImport } from './routes/career/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRouteRoute = BlogRouteRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareerRouteRoute = CareerRouteRouteImport.update({
@@ -31,30 +37,34 @@ const CareerSlugRoute = CareerSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteRoute
   '/career': typeof CareerRouteRouteWithChildren
   '/career/$slug': typeof CareerSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteRoute
   '/career': typeof CareerRouteRouteWithChildren
   '/career/$slug': typeof CareerSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/blog': typeof BlogRouteRoute
   '/career': typeof CareerRouteRouteWithChildren
   '/career/$slug': typeof CareerSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/career' | '/career/$slug'
+  fullPaths: '/' | '/blog' | '/career' | '/career/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/career' | '/career/$slug'
-  id: '__root__' | '/' | '/career' | '/career/$slug'
+  to: '/' | '/blog' | '/career' | '/career/$slug'
+  id: '__root__' | '/' | '/blog' | '/career' | '/career/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BlogRouteRoute: typeof BlogRouteRoute
   CareerRouteRoute: typeof CareerRouteRouteWithChildren
 }
 
@@ -65,6 +75,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/career': {
@@ -98,6 +115,7 @@ const CareerRouteRouteWithChildren = CareerRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BlogRouteRoute: BlogRouteRoute,
   CareerRouteRoute: CareerRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport

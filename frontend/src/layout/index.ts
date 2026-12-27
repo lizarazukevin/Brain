@@ -1,6 +1,7 @@
 export { FramedImage } from "./image/FramedImage";
 
 export { PageHeader } from "./page/PageHeader";
+export { EmptyState } from "./page/EmptyState";
 
 export { CloseLink, EscLink } from "./panel/CloseLink";
 export { SlideOverPanel } from "./panel/SlideOverPanel";

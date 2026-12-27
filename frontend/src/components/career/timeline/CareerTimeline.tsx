@@ -1,8 +1,8 @@
 import { useMediaQuery } from "#/hooks";
+import { EmptyState } from "#/layout";
 
 import {
   DesktopTimeline,
-  EmptyTimeline,
   LandscapeTimeline,
   ListTimeline,
   PhoneTimeline,
@@ -32,7 +32,7 @@ export function CareerTimeline({ view, ...props }: CareerTimelineProps) {
   return (
     <TimelineFrame controls={props.controls}>
       {isEmpty ? (
-        <EmptyTimeline className="flex-1" />
+        <EmptyState className="flex-1" message="No records found for this filter." />
       ) : isListView ? (
         <ListTimeline years={props.years} />
       ) : isShort ? (

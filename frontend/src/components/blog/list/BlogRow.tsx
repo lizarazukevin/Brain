@@ -1,0 +1,57 @@
+import { ChevronRight } from "lucide-react";
+
+import { formatCount } from "../data/format";
+import { relativeDate } from "../data/relativeDate";
+import { CELL, COLUMNS, WIDE_ONLY } from "./columns";
+
+import type { BlogPost } from "../data/posts";
+import type { Ref } from "react";
+
+type BlogRowProps = {
+  post: BlogPost;
+  index: number;
+  active: boolean;
+  onActivate: () => void;
+  ref: Ref<HTMLButtonElement>;
+};
+
+export function BlogRow({ post, index, active, onActivate, ref }: BlogRowProps) {
+  const size = `${formatCount(post.words)} w`;
+  const date = relativeDate(post.created_at);
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-current={active || undefined}
+      onClick={onActivate}
+      onFocus={onActivate}
+      onMouseMove={(event) => event.currentTarget.focus({ preventScroll: true })}
+      className={`group ${COLUMNS} h-full cursor-pointer items-center text-left text-sm outline-none [-webkit-tap-highlight-color:transparent] active:translate-y-px`}
+    >
+      <span className="flex gap-2 px-2">
+        <span
+          aria-hidden
+          className={`invisible text-llama max-sm:group-focus-visible:visible short:group-focus-visible:visible ${active ? "sm:visible short:invisible" : ""}`}
+        >
+          <ChevronRight size={20} />
+        </span>
+        <span className="text-gold/70">{index}</span>
+      </span>
+
+      <span className={`${CELL} min-w-0`}>
+        <span title={post.title} className="block truncate font-bold text-offwhite">
+          {post.title}
+        </span>
+        <span className="block truncate text-xs text-gold/60 sm:hidden short:hidden">
+          {size} · {date}
+        </span>
+      </span>
+
+      <span className={`${CELL} ${WIDE_ONLY} text-gold/60`}>{size}</span>
+      <time dateTime={post.created_at} className={`${CELL} ${WIDE_ONLY} truncate text-gold/70`}>
+        {date}
+      </time>
+    </button>
+  );
+}

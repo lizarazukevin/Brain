@@ -1,0 +1,56 @@
+import { SessionDivider } from "#/layout";
+
+import { BlogRow } from "./BlogRow";
+import { CELL, COLUMNS, ROW_HEIGHT, WIDE_ONLY } from "./columns";
+import { useListCursor } from "./useListCursor";
+
+import type { BlogPost } from "../data/posts";
+
+const LINE = "border-l border-dashed border-space-border/60";
+
+export function BlogList({ posts }: { posts: BlogPost[] }) {
+  const { cursor, setCursor, rows } = useListCursor(posts.length);
+
+  return (
+    <div className={`flex min-h-0 flex-1 flex-col ${ROW_HEIGHT}`}>
+      <SessionDivider dashed />
+      <div aria-hidden className={`${COLUMNS} py-2 text-sm font-bold text-llama short:py-1`}>
+        <span className="px-2 pl-6">#</span>
+        <span className={CELL}>name</span>
+        <span className={`${CELL} ${WIDE_ONLY}`}>size</span>
+        <span className={`${CELL} ${WIDE_ONLY}`}>published</span>
+      </div>
+      <SessionDivider dashed />
+
+      {/* The frame stays put: column lines and bottom edge never scroll */}
+      <div className="relative min-h-0 flex-1">
+        <div aria-hidden className={`${COLUMNS} absolute inset-0`}>
+          <span />
+          <span className={LINE} />
+          <span className={`${LINE} ${WIDE_ONLY}`} />
+          <span className={`${LINE} ${WIDE_ONLY}`} />
+        </div>
+
+        <ul className="hide-scrollbar relative h-[round(down,100%,var(--row))] snap-y snap-mandatory overflow-y-auto overscroll-contain">
+          {posts.map((post, index) => (
+            <li
+              key={post.id}
+              className="h-(--row) snap-start border-b border-dashed border-space-border/60"
+            >
+              <BlogRow
+                ref={(node) => {
+                  rows.current[index] = node;
+                }}
+                post={post}
+                index={index}
+                active={index === cursor}
+                onActivate={() => setCursor(index)}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <SessionDivider dashed />
+    </div>
+  );
+}
