@@ -18,7 +18,7 @@ export function BlogDetail({ post }: { post: BlogPost }) {
       <div className="flex min-h-0 flex-1 flex-col font-mono short:overflow-y-auto">
         <PageHeader
           inset
-          eyebrow="TRANSMISSION.LOG"
+          eyebrow="SYSTEM.TRANSMISSION.LOG > ENTRY.md"
           title={post.title}
           action={
             <div className="flex items-center gap-3">

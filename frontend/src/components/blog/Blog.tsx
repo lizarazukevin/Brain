@@ -28,7 +28,11 @@ export function Blog({ initialSortOrder }: { initialSortOrder: SortOrder }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col font-mono">
-      <PageHeader eyebrow="TRANSMISSION.LOG" title="Blog" aside={<StatsLayout stats={stats} />} />
+      <PageHeader
+        eyebrow="SYSTEM.TRANSMISSION.LOG"
+        title="Blog"
+        aside={<StatsLayout stats={stats} />}
+      />
 
       {posts.length ? (
         <PageFrame controls={controls}>

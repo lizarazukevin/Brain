@@ -16,8 +16,9 @@ export function CareerDetail({ item }: { item: TimelineItem }) {
         inset
         eyebrow={
           <Fragment>
-            {"SYSTEM.LOG > "}
+            {"SYSTEM.SERVICE.LOG > "}
             <span className="uppercase">{item.type}</span>
+            {".md"}
           </Fragment>
         }
         title={item.title}
