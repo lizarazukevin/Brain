@@ -1,5 +1,5 @@
 /**
- * Timeline dates are "YYYY-MM-DD", which JS parses as UTC. Every formatter here
+ * Dates are "YYYY-MM-DD", which JS parses as UTC. Every formatter here
  * pins timeZone to UTC, otherwise US timezones shift 1 Jan to 31 Dec.
  */
 const shortMonthYear = new Intl.DateTimeFormat("en-US", {
@@ -13,6 +13,16 @@ const numericMonthYear = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
+
+const fullDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const relative = new Intl.RelativeTimeFormat("en", { numeric: "always" });
+const DAY_MS = 86_400_000;
 
 export const yearOf = (date: string) => new Date(date).getUTCFullYear();
 export const currentYear = () => new Date().getUTCFullYear();
@@ -28,8 +38,21 @@ function rangeFormatter(format: Intl.DateTimeFormat) {
 export const formatNumericDate = (date: string) => numericMonthYear.format(new Date(date));
 export const formatEndDate = (end: string | null) => formatEnd(numericMonthYear, end);
 
-/** "May 2024 – Aug 2024", open-ended: "May 2024 – PRESENT" */
+/** "May 2024 → Aug 2024", open-ended: "May 2024 → PRESENT" */
 export const formatRange = rangeFormatter(shortMonthYear);
 
-/** "05/2024 – 08/2024", open-ended: "05/2024 – PRESENT" */
+/** "05/2024 → 08/2024", open-ended: "05/2024 → PRESENT" */
 export const formatNumericRange = rangeFormatter(numericMonthYear);
+
+/** "Dec 24, 2026" */
+export const formatDate = (date: string) => fullDate.format(new Date(date));
+
+/** "today", "1 day ago", "3 months ago", counted in UTC days. */
+export function formatRelativeDate(date: string, now = Date.now()) {
+  const days = Math.floor((now - Date.parse(date)) / DAY_MS);
+
+  if (days <= 0) return "today";
+  if (days < 30) return relative.format(-days, "day");
+  if (days < 365) return relative.format(-Math.floor(days / 30), "month");
+  return relative.format(-Math.floor(days / 365), "year");
+}

@@ -1,7 +1,9 @@
+import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 
+import { formatRelativeDate } from "#/lib/dates";
+
 import { formatCount } from "../data/format";
-import { relativeDate } from "../data/relativeDate";
 import { CELL, COLUMNS, WIDE_ONLY } from "./columns";
 
 import type { BlogPost } from "../data/posts";
@@ -12,19 +14,19 @@ type BlogRowProps = {
   index: number;
   active: boolean;
   onActivate: () => void;
-  ref: Ref<HTMLButtonElement>;
+  ref: Ref<HTMLAnchorElement>;
 };
 
 export function BlogRow({ post, index, active, onActivate, ref }: BlogRowProps) {
   const size = `${formatCount(post.words)} w`;
-  const date = relativeDate(post.created_at);
+  const date = formatRelativeDate(post.created_at);
 
   return (
-    <button
+    <Link
       ref={ref}
-      type="button"
+      to="/blog/$slug"
+      params={{ slug: post.slug }}
       aria-current={active || undefined}
-      onClick={onActivate}
       onFocus={onActivate}
       onMouseMove={(event) => event.currentTarget.focus({ preventScroll: true })}
       className={`group ${COLUMNS} h-full cursor-pointer items-center text-left text-sm outline-none [-webkit-tap-highlight-color:transparent] active:translate-y-px`}
@@ -52,6 +54,6 @@ export function BlogRow({ post, index, active, onActivate, ref }: BlogRowProps) 
       <time dateTime={post.created_at} className={`${CELL} ${WIDE_ONLY} truncate text-gold/70`}>
         {date}
       </time>
-    </button>
+    </Link>
   );
 }

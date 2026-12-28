@@ -23,11 +23,11 @@ export function PageHeader({ eyebrow, title, action, aside, inset = false }: Pag
       }`}
     >
       <Session title={eyebrow} action={action} flush>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between short:flex-row short:items-end short:gap-3">
-          <h1 className="min-w-0 text-3xl font-bold tracking-tight text-offwhite sm:text-4xl short:text-2xl">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between short:flex-row short:items-start short:gap-3">
+          <h1 className="min-w-0 text-3xl font-bold tracking-tight text-offwhite sm:flex-1 sm:text-4xl short:flex-1 short:text-2xl">
             {title}
           </h1>
-          {aside}
+          {aside && <div className="shrink-0">{aside}</div>}
         </div>
       </Session>
     </header>

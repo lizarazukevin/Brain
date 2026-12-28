@@ -1,7 +1,7 @@
 import { Pill } from "#/components/ui";
 import { Session, SessionStack } from "#/layout";
 
-import { formatNumericRange } from "../../data/dates";
+import { formatNumericRange } from "#/lib/dates";
 import { CompanyLogo } from "../../logo";
 import { TypePill } from "../../timeline/TypePill";
 import { AssetList } from "./AssetList";

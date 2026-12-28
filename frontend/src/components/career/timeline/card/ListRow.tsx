@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { formatEndDate, formatNumericDate } from "../../data/dates";
+import { formatEndDate, formatNumericDate } from "#/lib/dates";
 import { CompanyLogo } from "../../logo";
 import { TypePill } from "../TypePill";
 

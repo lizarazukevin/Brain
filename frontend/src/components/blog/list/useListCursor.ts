@@ -5,7 +5,7 @@ const STEPS: Partial<Record<string, number>> = { ArrowDown: 1, j: 1, ArrowUp: -1
 /** Tracks the highlighted row and moves it with the arrow keys or j/k. */
 export function useListCursor(length: number) {
   const [cursor, setCursor] = useState(0);
-  const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const rows = useRef<(HTMLAnchorElement | null)[]>([]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {

@@ -1,5 +1,6 @@
+import { formatRelativeDate } from "#/lib/dates";
+
 import { formatCount } from "./format";
-import { relativeDate } from "./relativeDate";
 
 import type { Stat } from "#/layout";
 import type { BlogPost } from "./posts";
@@ -10,6 +11,6 @@ export function blogStats(posts: readonly BlogPost[]): Stat[] {
   return [
     { label: "Posts", value: posts.length },
     { label: "Words", value: formatCount(words) },
-    { label: "Last post", value: posts[0] ? relativeDate(posts[0].created_at) : "n/a" },
+    { label: "Last post", value: posts[0] ? formatRelativeDate(posts[0].created_at) : "n/a" },
   ];
 }

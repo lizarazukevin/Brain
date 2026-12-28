@@ -1,5 +1,5 @@
 /** Pure filtering, grouping and labeling of timeline items by year. */
-import { currentYear, yearOf } from "./dates";
+import { currentYear, yearOf } from "#/lib/dates";
 
 import type { TimelineItem, TimelineFilterOption } from "./types";
 
