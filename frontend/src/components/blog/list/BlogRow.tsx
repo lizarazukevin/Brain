@@ -6,7 +6,7 @@ import { formatRelativeDate } from "#/lib/dates";
 import { formatCount } from "../data/format";
 import { CELL, COLUMNS, WIDE_ONLY } from "./columns";
 
-import type { BlogPost } from "../data/posts";
+import type { BlogPost } from "../data/types";
 import type { Ref } from "react";
 
 type BlogRowProps = {
@@ -19,7 +19,7 @@ type BlogRowProps = {
 
 export function BlogRow({ post, index, active, onActivate, ref }: BlogRowProps) {
   const size = `${formatCount(post.words)} w`;
-  const date = formatRelativeDate(post.created_at);
+  const date = formatRelativeDate(post.createdAt);
 
   return (
     <Link
@@ -51,7 +51,7 @@ export function BlogRow({ post, index, active, onActivate, ref }: BlogRowProps) 
       </span>
 
       <span className={`${CELL} ${WIDE_ONLY} text-gold/60`}>{size}</span>
-      <time dateTime={post.created_at} className={`${CELL} ${WIDE_ONLY} truncate text-gold/70`}>
+      <time dateTime={post.createdAt} className={`${CELL} ${WIDE_ONLY} truncate text-gold/70`}>
         {date}
       </time>
     </Link>

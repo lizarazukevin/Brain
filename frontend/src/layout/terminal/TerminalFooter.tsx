@@ -1,18 +1,14 @@
 import { useMatch } from "@tanstack/react-router";
-import { Fragment } from "react";
+import { Copyright } from "lucide-react";
 
 import { KeyHints } from "#/components/blog/list/KeyHints";
 import { ColorKey } from "#/components/career/timeline/ColorKey";
-import { useStats } from "#/hooks/usePortfolio";
+import { currentYear } from "#/lib/dates";
+import { SITE_NAME } from "#/site";
 
 import { WarpLink } from "./WarpLink";
 
 export function TerminalFooter() {
-  const { data: stats } = useStats();
-  const repos = stats?.github?.repos;
-  const prs = stats?.github?.prs;
-  const articles = stats?.medium?.articles;
-
   const onCareer = Boolean(useMatch({ from: "/career", shouldThrow: false }));
   const onBlog = Boolean(useMatch({ from: "/blog", shouldThrow: false }));
 
@@ -24,17 +20,10 @@ export function TerminalFooter() {
         ) : onBlog ? (
           <KeyHints />
         ) : (
-          <Fragment>
-            <span className="whitespace-nowrap">
-              REPOS: <span className="text-offwhite">{repos ?? "--"}</span>
-            </span>
-            <span className="whitespace-nowrap">
-              PRS: <span className="text-offwhite">{prs ?? "--"}</span>
-            </span>
-            <span className="whitespace-nowrap">
-              ARTICLES: <span className="text-offwhite">{articles ?? "--"}</span>
-            </span>
-          </Fragment>
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <Copyright size={12} />
+            {currentYear()} {SITE_NAME}
+          </span>
         )}
       </div>
 

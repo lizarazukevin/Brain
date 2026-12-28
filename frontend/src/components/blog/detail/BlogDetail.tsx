@@ -5,7 +5,7 @@ import { formatDate } from "#/lib/dates";
 import { formatCount } from "../data/format";
 import { readingMinutes } from "../data/readingTime";
 
-import type { BlogPost } from "../data/posts";
+import type { BlogPost } from "../data/types";
 
 export function BlogDetail({ post }: { post: BlogPost }) {
   const stats = [
@@ -30,8 +30,8 @@ export function BlogDetail({ post }: { post: BlogPost }) {
         />
         <div className="min-h-0 flex-1 overflow-y-auto px-page py-8 short:flex-none short:overflow-visible short:py-4">
           <article className="mx-auto max-w-3xl">
-            <time dateTime={post.created_at} className="mb-8 block text-right text-sm text-gold/80">
-              {formatDate(post.created_at)}
+            <time dateTime={post.createdAt} className="mb-8 block text-right text-sm text-gold/80">
+              {formatDate(post.createdAt)}
             </time>
             <Markdown>{post.content}</Markdown>
           </article>

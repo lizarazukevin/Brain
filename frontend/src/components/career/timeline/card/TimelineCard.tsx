@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Fragment, type CSSProperties } from "react";
 
 import { formatNumericRange } from "#/lib/dates.ts";
+
 import { CompanyLogo } from "../../logo";
 import { CareerShareButton } from "../../share";
 import { TypePill } from "../TypePill";

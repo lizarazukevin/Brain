@@ -4,7 +4,7 @@ import { BlogRow } from "./BlogRow";
 import { CELL, COLUMNS, ROW_HEIGHT, WIDE_ONLY } from "./columns";
 import { useListCursor } from "./useListCursor";
 
-import type { BlogPost } from "../data/posts";
+import type { BlogPost } from "#/components/blog/data/types";
 
 const LINE = "border-l border-dashed border-space-border/60";
 

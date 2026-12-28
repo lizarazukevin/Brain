@@ -5,7 +5,6 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { Fragment, type ReactNode } from "react";
 
 import { RootError } from "#/components/error";
-import { statsQueryOptions } from "#/hooks/usePortfolio";
 import { Terminal, SpaceScene } from "#/layout";
 import { SITE_NAME, SITE_DESCRIPTION } from "#/site";
 
@@ -30,8 +29,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
     ],
   }),
-  loader: ({ context: { queryClient } }) =>
-    queryClient.query(statsQueryOptions()).catch(() => undefined),
   errorComponent: RootError,
   shellComponent: RootDocument,
   component: RootLayout,

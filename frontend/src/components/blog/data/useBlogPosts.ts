@@ -1,12 +1,11 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
-import { blogQueryOptions } from "#/hooks/usePortfolio";
+import { useBlogs } from "#/hooks/usePortfolio";
 
-import { toPosts } from "./posts";
+import { adaptBlog } from "./adapters";
 
 export function useBlogPosts() {
-  const { data: blogs } = useSuspenseQuery(blogQueryOptions());
+  const { data: blogs } = useBlogs();
 
-  return useMemo(() => toPosts(blogs), [blogs]);
+  return useMemo(() => (blogs ?? []).map(adaptBlog), [blogs]);
 }
