@@ -1,13 +1,13 @@
 /** Pure filtering, grouping and labeling of timeline items by year. */
 import { currentYear, yearOf } from "./dates";
 
-import type { TimelineItem, TimelineFilter } from "./types";
+import type { TimelineItem, TimelineFilterOption } from "./types";
 
 export type YearEntry = { item: TimelineItem; continued: boolean };
 export type YearGroup = { year: number; entries: YearEntry[] };
 
 export function countByType(items: readonly TimelineItem[]) {
-  const counts: Record<TimelineFilter, number> = {
+  const counts: Record<TimelineFilterOption, number> = {
     all: items.length,
     experience: 0,
     project: 0,
@@ -39,7 +39,7 @@ export function groupByYear(items: readonly TimelineItem[]): YearGroup[] {
 /** The year groups for the current filter and sort. */
 export function selectYears(
   items: readonly TimelineItem[],
-  filter: TimelineFilter,
+  filter: TimelineFilterOption,
   newestFirst: boolean,
 ): YearGroup[] {
   const visible = filter === "all" ? items : items.filter((i) => i.type === filter);

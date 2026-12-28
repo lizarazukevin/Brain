@@ -1,6 +1,6 @@
 import { LayoutGrid, List } from "lucide-react";
 
-import { CONTROL_BUTTON } from "./controlButton";
+import { CONTROL_BUTTON } from "#/layout/controls/controlButton";
 
 import type { TimelineViewMode } from "#/preferences/career";
 import type { LucideIcon } from "lucide-react";

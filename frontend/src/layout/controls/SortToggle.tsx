@@ -5,6 +5,7 @@ type SortToggleProps = { newestFirst: boolean; onToggle: () => void };
 export function SortToggle({ newestFirst, onToggle }: SortToggleProps) {
   return (
     <button
+      type="button"
       onClick={onToggle}
       aria-label={
         newestFirst

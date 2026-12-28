@@ -1,8 +1,11 @@
-import { ColorKey } from "../ColorKey";
-
 import type { ReactNode } from "react";
 
-type TimelineFrameProps = { controls: ReactNode; children: ReactNode };
+type PageFrameProps = {
+  /** Receives the classes that place the key in the header. */
+  keySlot?: (className: string) => ReactNode;
+  controls?: ReactNode;
+  children: ReactNode;
+};
 
 //          Normal                     Short landscape
 //          ┌──────────────────────┐   ┌──────────────────┬──────────┐
@@ -13,7 +16,7 @@ type TimelineFrameProps = { controls: ReactNode; children: ReactNode };
 
 // A column normally; a two-column grid on short landscape screens.
 const FRAME =
-  "flex min-h-0 flex-1 flex-col gap-3 " +
+  "flex min-h-0 flex-1 flex-col gap-6 " +
   "short:grid short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-[auto_minmax(0,1fr)] short:gap-x-2 short:gap-y-1";
 
 // The top row. `short:contents` removes this box so its children join the grid above.
@@ -30,11 +33,11 @@ const CONTROLS =
 // Fills the remaining space; in landscape, sits under the key.
 const BODY = "flex min-h-0 flex-1 short:col-start-1 short:row-start-2";
 
-export function TimelineFrame({ controls, children }: TimelineFrameProps) {
+export function PageFrame({ keySlot, controls, children }: PageFrameProps) {
   return (
     <div className={FRAME}>
       <div className={HEADER}>
-        <ColorKey className={KEY} />
+        {keySlot?.(KEY)}
         <div className={CONTROLS}>{controls}</div>
       </div>
       <div className={BODY}>{children}</div>

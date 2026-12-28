@@ -7,7 +7,7 @@ import type { TimelineBodyProps } from "./types.ts";
 
 export function ListTimeline({ years }: TimelineBodyProps) {
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto pt-4 pr-3 scrollbar-gutter-stable">
+    <div className="min-h-0 flex-1 overflow-y-auto pr-3 scrollbar-gutter-stable">
       {groupByStartYear(years).map(({ year, items }) => (
         <section
           key={year}

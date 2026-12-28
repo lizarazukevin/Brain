@@ -1,19 +1,22 @@
-import { Funnel, ChevronDown } from "lucide-react";
+import { ChevronDown, Funnel } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { CONTROL_BUTTON } from "./controlButton";
 
-import type { TimelineFilter } from "../data/types";
-
-const FILTERS: TimelineFilter[] = ["all", "experience", "project", "education"];
-
-type FilterMenuProps = {
-  active: TimelineFilter;
-  counts: Record<TimelineFilter, number>;
-  onChange: (filter: TimelineFilter) => void;
+type FilterMenuProps<T extends string> = {
+  /** The first option is the unfiltered default, usually "all". */
+  options: readonly T[];
+  active: T;
+  counts: Record<T, number>;
+  onChange: (value: T) => void;
 };
 
-export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
+export function FilterMenu<T extends string>({
+  options,
+  active,
+  counts,
+  onChange,
+}: FilterMenuProps<T>) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -35,6 +38,7 @@ export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
   return (
     <div ref={rootRef} className="relative text-xs">
       <button
+        type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Filter: ${active}`}
@@ -42,7 +46,7 @@ export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
         className={`relative ${CONTROL_BUTTON}`}
       >
         <Funnel aria-hidden className="size-3.5" />
-        {active !== "all" && (
+        {active !== options[0] && (
           <span
             aria-hidden
             className="absolute -top-1 -right-1 size-2 rounded-full bg-llama lg:hidden short:block"
@@ -61,9 +65,10 @@ export function FilterMenu({ active, counts, onChange }: FilterMenuProps) {
           role="listbox"
           className="absolute right-0 top-full z-30 mt-1 w-44 overflow-hidden rounded-md border border-space-border bg-space-dark/95 py-1 backdrop-blur-md short:top-0 short:right-full short:mr-1 short:mt-0"
         >
-          {FILTERS.map((value) => (
+          {options.map((value) => (
             <li key={value} role="option" aria-selected={active === value}>
               <button
+                type="button"
                 onClick={() => {
                   onChange(value);
                   setOpen(false);

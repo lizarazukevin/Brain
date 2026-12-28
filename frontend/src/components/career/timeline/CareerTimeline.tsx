@@ -1,13 +1,7 @@
 import { useMediaQuery } from "#/hooks";
-import { EmptyState } from "#/layout";
+import { EmptyState, PageFrame } from "#/layout";
 
-import {
-  DesktopTimeline,
-  LandscapeTimeline,
-  ListTimeline,
-  PhoneTimeline,
-  TimelineFrame,
-} from "./layout";
+import { DesktopTimeline, LandscapeTimeline, ListTimeline, PhoneTimeline } from "./layout";
 
 import type { TimelineViewMode } from "#/preferences/career";
 import type { TimelineLayoutProps } from "./layout";
@@ -30,7 +24,7 @@ export function CareerTimeline({ view, ...props }: CareerTimelineProps) {
   }
 
   return (
-    <TimelineFrame controls={props.controls}>
+    <PageFrame controls={props.controls}>
       {isEmpty ? (
         <EmptyState className="flex-1" message="No records found for this filter." />
       ) : isListView ? (
@@ -40,6 +34,6 @@ export function CareerTimeline({ view, ...props }: CareerTimelineProps) {
       ) : (
         <DesktopTimeline years={props.years} />
       )}
-    </TimelineFrame>
+    </PageFrame>
   );
 }

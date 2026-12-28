@@ -4,7 +4,7 @@ import type { PillStyle } from "./pillStyle";
 export type { Link, Media, File } from "#/api/schemas/shared";
 
 export type TimelineType = "experience" | "project" | "education";
-export type TimelineFilter = TimelineType | "all";
+export type TimelineFilterOption = TimelineType | "all";
 
 export interface TimelineItem extends Publishable, Attachments {
   id: string;

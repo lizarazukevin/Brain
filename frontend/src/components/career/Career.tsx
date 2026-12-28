@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { PageHeader, StatsLayout } from "#/layout";
 import { usePreference } from "#/preferences";
-import { PREF_COOKIES } from "#/preferences/career";
+import { CAREER_PREF_COOKIES } from "#/preferences/career";
 
 import { TimelineControls } from "./controls";
 import { timelineStats } from "./data/stats";
@@ -10,19 +10,20 @@ import { useTimelineItems } from "./data/useTimelineItems";
 import { countByType, selectYears } from "./data/yearGroup";
 import { CareerTimeline } from "./timeline";
 
-import type { TimelineViewMode, TimelineSortOrder, TimelineFilter } from "#/preferences/career";
+import type { TimelineFilterOption } from "#/components/career/data/types";
+import type { TimelineViewMode, SortOrder } from "#/preferences/career";
 
 type CareerProps = {
   initialViewMode: TimelineViewMode;
-  initialFilter: TimelineFilter;
-  initialSortOrder: TimelineSortOrder;
+  initialFilter: TimelineFilterOption;
+  initialSortOrder: SortOrder;
 };
 
 export function Career({ initialViewMode, initialFilter, initialSortOrder }: CareerProps) {
   const items = useTimelineItems();
-  const [viewMode, setViewMode] = usePreference(PREF_COOKIES.view, initialViewMode);
-  const [filter, setFilter] = usePreference(PREF_COOKIES.filter, initialFilter);
-  const [sortOrder, setSortOrder] = usePreference(PREF_COOKIES.sort, initialSortOrder);
+  const [viewMode, setViewMode] = usePreference(CAREER_PREF_COOKIES.view, initialViewMode);
+  const [filter, setFilter] = usePreference(CAREER_PREF_COOKIES.filter, initialFilter);
+  const [sortOrder, setSortOrder] = usePreference(CAREER_PREF_COOKIES.sort, initialSortOrder);
   const newestFirst = sortOrder === "newest";
 
   const stats = useMemo(() => timelineStats(items), [items]);

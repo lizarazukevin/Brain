@@ -1,14 +1,15 @@
-import { FilterMenu } from "./FilterMenu";
-import { SortToggle } from "./SortToggle";
+import { SortToggle } from "#/layout";
+
+import { TimelineFilter } from "./TimelineFilter";
 import { TimelineViewToggle } from "./TimelineViewToggle";
 
 import type { TimelineViewMode } from "#/preferences/career";
-import type { TimelineFilter } from "../data/types";
+import type { TimelineFilterOption } from "../data/types";
 
 type TimelineControlsProps = {
-  filter: TimelineFilter;
-  counts: Record<TimelineFilter, number>;
-  onFilterChange: (filter: TimelineFilter) => void;
+  filter: TimelineFilterOption;
+  counts: Record<TimelineFilterOption, number>;
+  onFilterChange: (filter: TimelineFilterOption) => void;
   newestFirst: boolean;
   onSortToggle: () => void;
   view: TimelineViewMode;
@@ -20,7 +21,7 @@ export function TimelineControls(props: TimelineControlsProps) {
     <div className="flex gap-2 short:flex-col">
       <TimelineViewToggle view={props.view} onChange={props.onViewChange} />
       <SortToggle newestFirst={props.newestFirst} onToggle={props.onSortToggle} />
-      <FilterMenu active={props.filter} counts={props.counts} onChange={props.onFilterChange} />
+      <TimelineFilter active={props.filter} counts={props.counts} onChange={props.onFilterChange} />
     </div>
   );
 }

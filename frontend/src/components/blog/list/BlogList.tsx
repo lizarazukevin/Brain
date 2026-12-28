@@ -12,7 +12,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
   const { cursor, setCursor, rows } = useListCursor(posts.length);
 
   return (
-    <div className={`flex min-h-0 flex-1 flex-col ${ROW_HEIGHT}`}>
+    <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${ROW_HEIGHT}`}>
       <SessionDivider dashed />
       <div aria-hidden className={`${COLUMNS} py-2 text-sm font-bold text-llama short:py-1`}>
         <span className="px-2 pl-6">#</span>
