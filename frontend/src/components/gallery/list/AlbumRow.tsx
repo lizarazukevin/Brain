@@ -11,13 +11,12 @@ import type { Ref } from "react";
 
 type AlbumRowProps = {
   album: Album;
-  index: number;
   active: boolean;
   onActivate: () => void;
   ref: Ref<HTMLAnchorElement>;
 };
 
-export function AlbumRow({ album, index, active, onActivate, ref }: AlbumRowProps) {
+export function AlbumRow({ album, active, onActivate, ref }: AlbumRowProps) {
   const size = `${album.photo_count} img`;
   const started = formatRelativeDate(album.started_at);
 
@@ -29,11 +28,9 @@ export function AlbumRow({ album, index, active, onActivate, ref }: AlbumRowProp
       aria-current={active || undefined}
       onFocus={onActivate}
       onMouseMove={(event) => event.currentTarget.focus({ preventScroll: true })}
-      className={`${COLUMNS} relative h-full items-center text-sm outline-none focus-visible:bg-offwhite/5`}
+      className={`${COLUMNS} relative h-full items-center text-sm outline-none scroll-mt-8 sm:scroll-mt-0 focus-visible:bg-offwhite/5`}
     >
       {active && <span aria-hidden className="absolute inset-y-0 left-0 w-0.75 bg-llama" />}
-      <span className="px-2 pl-4 text-gold/70">{index}</span>
-
       <span className={`${CELL} flex min-w-0 items-center gap-3`}>
         <FramedImage
           src={album.cover}
