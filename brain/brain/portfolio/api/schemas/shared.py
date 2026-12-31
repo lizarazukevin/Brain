@@ -6,6 +6,10 @@ from brain.portfolio.models.shared.attachments import Media
 from brain.portfolio.models.shared.attachments.link import LinkType
 
 
+def absolute_url(context, file) -> str | None:
+    return context["request"].build_absolute_uri(file.url) if file else None
+
+
 class SkillSchema(Schema):
     id: int
     name: str
@@ -24,10 +28,7 @@ class MediaSchema(Schema):
 
     @staticmethod
     def resolve_image(obj: Media, context):
-        if obj.image:
-            request = context["request"]
-            return request.build_absolute_uri(obj.image.url)
-        return None
+        absolute_url(context, obj.image)
 
 
 class FileSchema(Schema):
@@ -36,10 +37,7 @@ class FileSchema(Schema):
 
     @staticmethod
     def resolve_file(obj: File, context):
-        if obj.file:
-            request = context["request"]
-            return request.build_absolute_uri(obj.file.url)
-        return None
+        return absolute_url(context, obj.file)
 
 
 class AttachmentsSchema(Schema):

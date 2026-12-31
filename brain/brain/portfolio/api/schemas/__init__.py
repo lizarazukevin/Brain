@@ -1,3 +1,5 @@
+from .album import AlbumDetailSchema
+from .album import AlbumSchema
 from .blog import BlogSchema
 from .education import EducationSchema
 from .profile import ProfileSchema
@@ -14,6 +16,8 @@ from .work_experience import WorkExperienceSchema
 from .work_experience import WorkExperienceUpdateSchema
 
 __all__ = [
+    "AlbumDetailSchema",
+    "AlbumSchema",
     "AttachmentsSchema",
     "BlogSchema",
     "EducationSchema",
