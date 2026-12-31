@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 
+import { CELL, WIDE_ONLY } from "#/layout/table/cells";
 import { formatRelativeDate } from "#/lib/dates";
 
 import { formatCount } from "../data/format";
-import { CELL, COLUMNS, WIDE_ONLY } from "./columns";
+import { COLUMNS } from "./columns";
 
 import type { BlogPost } from "../data/types";
 import type { Ref } from "react";

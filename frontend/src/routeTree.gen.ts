@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteRouteImport } from './routes/blog/route'
 import { Route as CareerRouteRouteImport } from './routes/career/route'
+import { Route as GalleryRouteRouteImport } from './routes/gallery/route'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CareerSlugRouteImport } from './routes/career/$slug'
+import { Route as GalleryAlbumRouteImport } from './routes/gallery/$album'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,6 +32,11 @@ const CareerRouteRoute = CareerRouteRouteImport.update({
   path: '/career',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRouteRoute = GalleryRouteRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -40,41 +47,75 @@ const CareerSlugRoute = CareerSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => CareerRouteRoute,
 } as any)
+const GalleryAlbumRoute = GalleryAlbumRouteImport.update({
+  id: '/$album',
+  path: '/$album',
+  getParentRoute: () => GalleryRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteRouteWithChildren
   '/career': typeof CareerRouteRouteWithChildren
+  '/gallery': typeof GalleryRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/career/$slug': typeof CareerSlugRoute
+  '/gallery/$album': typeof GalleryAlbumRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteRouteWithChildren
   '/career': typeof CareerRouteRouteWithChildren
+  '/gallery': typeof GalleryRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/career/$slug': typeof CareerSlugRoute
+  '/gallery/$album': typeof GalleryAlbumRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteRouteWithChildren
   '/career': typeof CareerRouteRouteWithChildren
+  '/gallery': typeof GalleryRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/career/$slug': typeof CareerSlugRoute
+  '/gallery/$album': typeof GalleryAlbumRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/blog' | '/career' | '/blog/$slug' | '/career/$slug'
+  fullPaths:
+    | '/'
+    | '/blog'
+    | '/career'
+    | '/gallery'
+    | '/blog/$slug'
+    | '/career/$slug'
+    | '/gallery/$album'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/blog' | '/career' | '/blog/$slug' | '/career/$slug'
-  id: '__root__' | '/' | '/blog' | '/career' | '/blog/$slug' | '/career/$slug'
+  to:
+    | '/'
+    | '/blog'
+    | '/career'
+    | '/gallery'
+    | '/blog/$slug'
+    | '/career/$slug'
+    | '/gallery/$album'
+  id:
+    | '__root__'
+    | '/'
+    | '/blog'
+    | '/career'
+    | '/gallery'
+    | '/blog/$slug'
+    | '/career/$slug'
+    | '/gallery/$album'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRouteRoute: typeof BlogRouteRouteWithChildren
   CareerRouteRoute: typeof CareerRouteRouteWithChildren
+  GalleryRouteRoute: typeof GalleryRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -100,6 +141,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareerRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -113,6 +161,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/career/$slug'
       preLoaderRoute: typeof CareerSlugRouteImport
       parentRoute: typeof CareerRouteRoute
+    }
+    '/gallery/$album': {
+      id: '/gallery/$album'
+      path: '/$album'
+      fullPath: '/gallery/$album'
+      preLoaderRoute: typeof GalleryAlbumRouteImport
+      parentRoute: typeof GalleryRouteRoute
     }
   }
 }
@@ -141,10 +196,23 @@ const CareerRouteRouteWithChildren = CareerRouteRoute._addFileChildren(
   CareerRouteRouteChildren,
 )
 
+interface GalleryRouteRouteChildren {
+  GalleryAlbumRoute: typeof GalleryAlbumRoute
+}
+
+const GalleryRouteRouteChildren: GalleryRouteRouteChildren = {
+  GalleryAlbumRoute: GalleryAlbumRoute,
+}
+
+const GalleryRouteRouteWithChildren = GalleryRouteRoute._addFileChildren(
+  GalleryRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRouteRoute: BlogRouteRouteWithChildren,
   CareerRouteRoute: CareerRouteRouteWithChildren,
+  GalleryRouteRoute: GalleryRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

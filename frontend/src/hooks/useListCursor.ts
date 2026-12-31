@@ -3,11 +3,14 @@ import { useEffect, useRef, useState } from "react";
 const STEPS: Partial<Record<string, number>> = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 };
 
 /** Tracks the highlighted row and moves it with the arrow keys or j/k. */
-export function useListCursor(length: number) {
+export function useListCursor(length: number, enabled = true) {
   const [cursor, setCursor] = useState(0);
   const rows = useRef<(HTMLAnchorElement | null)[]>([]);
 
   useEffect(() => {
+    // The listener is on window, so a list behind a panel must switch itself off.
+    if (!enabled) return;
+
     function onKeyDown(event: KeyboardEvent) {
       const step = STEPS[event.key];
       if (!step || !length || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -22,7 +25,7 @@ export function useListCursor(length: number) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cursor, length]);
+  }, [cursor, length, enabled]);
 
   return { cursor, setCursor, rows };
 }

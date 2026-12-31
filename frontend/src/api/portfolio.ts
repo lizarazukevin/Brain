@@ -1,11 +1,11 @@
-import { blogListSchema } from "#/api/schemas/blog.ts";
-import { educationListSchema } from "#/api/schemas/education.ts";
-import { profileSchema } from "#/api/schemas/profile.ts";
-import { projectListSchema } from "#/api/schemas/project.ts";
-import { statsSchema } from "#/api/schemas/stats.ts";
-import { workExperienceListSchema } from "#/api/schemas/work-experience.ts";
-
 import { apiClient } from "./client";
+import { blogListSchema } from "./schemas/blog";
+import { educationListSchema } from "./schemas/education";
+import { albumDetailSchema, albumListSchema } from "./schemas/gallery";
+import { profileSchema } from "./schemas/profile";
+import { projectListSchema } from "./schemas/project";
+import { statsSchema } from "./schemas/stats";
+import { workExperienceListSchema } from "./schemas/work-experience";
 
 /** Fetches the singleton portfolio profile. */
 export function getProfile(signal?: AbortSignal) {
@@ -35,4 +35,14 @@ export function getEducation(signal?: AbortSignal) {
 /** Fetches all blog entries. **/
 export function getBlogs(signal?: AbortSignal) {
   return apiClient("/portfolio/blogs/", { schema: blogListSchema, signal });
+}
+
+/** Fetches all albums, newest start first. */
+export function getAlbums(signal?: AbortSignal) {
+  return apiClient("/portfolio/gallery/albums/", { schema: albumListSchema, signal });
+}
+
+/** Fetches one album with its photos. */
+export function getAlbum(slug: string, signal?: AbortSignal) {
+  return apiClient(`/portfolio/gallery/albums/${slug}/`, { schema: albumDetailSchema, signal });
 }

@@ -1,11 +1,6 @@
 import { z } from "zod";
 
-import {
-  isoDate,
-  skillSchema,
-  attachmentsSchema,
-  publishableSchema,
-} from "#/api/schemas/shared.ts";
+import { isoDate, skillSchema, attachmentsSchema, publishableSchema } from "./shared";
 
 export const educationSchema = z
   .object({

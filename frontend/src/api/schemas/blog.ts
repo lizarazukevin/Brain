@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { isoDate, publishableSchema } from "#/api/schemas/shared.ts";
+import { isoDate, publishableSchema } from "./shared";
 
 export const blogSchema = z
   .object({

@@ -1,9 +1,12 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/gallery/$album')({
-  component: RouteComponent,
-})
+import { SlideOverPanel } from "#/layout";
 
-function RouteComponent() {
-  return <div>Hello "/gallery/$album"!</div>
+export const Route = createFileRoute("/gallery/$album")({
+  component: AlbumPage,
+});
+
+function AlbumPage() {
+  const { album } = Route.useParams();
+  return <SlideOverPanel label={album}>{null}</SlideOverPanel>;
 }

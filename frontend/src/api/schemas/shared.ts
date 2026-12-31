@@ -1,6 +1,10 @@
 import { z } from "zod";
 
+/** For Django DateField: "YYYY-MM-DD". */
 export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD");
+
+/** For Django DateTimeField: "YYYY-MM-DDTHH:MM:SSZ" or with an offset. */
+export const isoDateTime = z.iso.datetime({ offset: true });
 
 export const skillSchema = z.object({
   id: z.number().int(),
