@@ -28,7 +28,7 @@ class MediaSchema(Schema):
 
     @staticmethod
     def resolve_image(obj: Media, context):
-        absolute_url(context, obj.image)
+        return absolute_url(context, obj.image)
 
 
 class FileSchema(Schema):
