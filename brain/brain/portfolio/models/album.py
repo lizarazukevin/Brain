@@ -54,7 +54,7 @@ class AlbumQuerySet(PublishableQuerySet):
                 ),
             )
             # Show albums by their earliest capture date, newest first.
-            .order_by("-started_at", "-id"),
+            .order_by("-started_at", "-id")
         )
 
 
@@ -94,7 +94,7 @@ class Album(Publishable, models.Model):
         chosen = self.cover_photo
         if chosen and chosen.captured_at and chosen.album_id == self.pk:
             return chosen.thumb
-        return self.visible.photos[0].thumb
+        return self.visible_photos[0].thumb
 
 
 @receiver(post_delete, sender=Album)
